@@ -1,0 +1,54 @@
+name: Reproduce macOS 2.6.2 archives
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: boolean
+        default: false
+        description: Stage identical archives in the existing beta draft
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b30fdf8b77257dac7631d56f8aafc1ed005985d8
+          persist-credentials: false
+      - name: Rebuild from the release commit
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path runtime | Out-Null
+          foreach ($arch in 'arm64','x64') {
+            $file = "electron-v45.8.2-darwin-$arch.zip"
+            curl.exe -sSfL --max-time 150 --retry 2 "https://github.com/electron/electron/releases/download/v45.8.2/$file" -o "runtime/$file"
+            if ($LASTEXITCODE) { throw 'Electron download failed' }
+          }
+          py -3.11 macos/build/pack.py runtime dist
+          if ($LASTEXITCODE) { throw 'Build failed' }
+          py -3.11 macos/build/verify.py dist checked
+          if ($LASTEXITCODE) { throw 'Verification failed' }
+          $expected = @{
+            'Apple-Silicon' = 'b0307f6f1f9c0fcb50aa491cdf02fa9860a594d835e66c6001874794f167e5ce'
+            'Intel' = 'dd17d70e02d103c9e5e314bfe033472ea78179222ecfc0659b7f14370f74d2ab'
+          }
+          foreach ($chip in $expected.Keys) {
+            $path = "dist/CloudKeyDesk-2.6.2-macOS-$chip.zip"
+            $actual = (Get-FileHash -LiteralPath $path).Hash
+            Write-Output "$chip SHA256 $actual"
+            if ($actual -ne $expected[$chip]) { throw 'Release hash mismatch' }
+            Copy-Item -LiteralPath $path -Destination "dist/staged-$chip.zip"
+          }
+      - name: Stage verified candidates without replacing assets
+        if: inputs.stage && github.repository == 'DoomDeity/CloudKeyDesk' && github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $draft = gh release view v2.6.2-macOS-beta --json isDraft --jq .isDraft
+          if ($draft -ne 'true') { throw 'No matching draft' }
+          gh release upload v2.6.2-macOS-beta dist/staged-Apple-Silicon.zip dist/staged-Intel.zip
