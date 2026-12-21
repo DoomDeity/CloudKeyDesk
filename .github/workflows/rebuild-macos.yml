@@ -16,12 +16,19 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
         with:
           ref: b30fdf8b77257dac7631d56f8aafc1ed005985d8
           persist-credentials: false
       - name: Rebuild from the release commit
         shell: pwsh
         run: |
+          # Windows runners normally translate LF to CRLF. Pack the exact tagged Git blobs.
+          python -c "from pathlib import Path;import subprocess as sp; files=[f for f in Path('macos').rglob('*') if f.is_file()]; [f.write_bytes(sp.check_output(['git','show','HEAD:'+f.as_posix()])) for f in files]"
+          if ($LASTEXITCODE) { throw 'Blob export failed' }
           New-Item -ItemType Directory -Path runtime | Out-Null
           foreach ($arch in 'arm64','x64') {
             $file = "electron-v45.8.2-darwin-$arch.zip"
