@@ -1,0 +1,72 @@
+async function testRun(){
+ const assert=require('node:assert/strict')
+ const qa=process.env.TEST_ROOT
+ function log(line){fs.appendFileSync(path.join(qa,'result.txt'),line+'\n')}
+ const js=expr=>win.webContents.executeJavaScript(expr)
+ async function wait(){
+  for(let i=0;i<140;i++){
+   if(await js("typeof busy!=='undefined'&&!busy&&!locked"))return
+   await new Promise(r=>setTimeout(r,60))
+  }throw Error('UI timeout')
+ }
+ const click=async(action,id)=>{
+  const selector='[data-action="'+action+'"]'+(id!==undefined?'[data-id="'+id+'"]':'')
+  const ok=await js('(()=>{const b=document.querySelector('+JSON.stringify(selector)+');if(!b||b.disabled)return false;b.click();return true})()')
+  assert(ok,'click '+action);await wait()
+ }
+ async function input(selector,value){
+  await js('(()=>{const x=document.querySelector('+JSON.stringify(selector)+');x.value='+JSON.stringify(value)+';x.dispatchEvent(new Event("input",{bubbles:true}))})()')
+ }
+ async function shot(name){
+  await new Promise(r=>setTimeout(r,560))
+  let img
+  for(let n=0;n<5&&!img;n++){try{img=await win.webContents.capturePage()}catch{await new Promise(r=>setTimeout(r,500))}}
+  if(!img){log('shot failed '+name);return}
+  fs.writeFileSync(path.join(qa,name+'.png'),img.toPNG())
+ }
+ try{
+  await wait()
+  assert.equal(await js('C.sites.length'),128);assert.equal(await js('C.guides.length'),81)
+  await shot('home')
+  await click('author');await shot('author');await click('close')
+  await click('guide','openai');assert.equal(await js("document.querySelectorAll('#links .tile').length"),1)
+  await click('jump','openai')
+  await click('filter','14');await click('guide','volc-vod');await click('jump','volc-vod');assert.equal(await js('filter'),4)
+  await click('filter','2')
+  await click('guide','#coding');assert.equal(await js("document.querySelectorAll('#links .tile').length"),3);await click('close')
+  log('GUIDE_OK')
+  await click('filter','0')
+  const sel='[data-key="deepseek"]'
+  await input(sel,'Example_Test_DS_2026')
+  await click('filter','1');await input('[data-key="fal"]','Example:test-fal-2026')
+  await click('filter','0');assert(await js("document.querySelector('[data-key=deepseek]').value.length>0"))
+  await click('save')
+  if(db.size!==2){log('SAVE FAILED '+await js("document.querySelector('#toast').innerText"));throw Error('save')}
+  assert.equal((await vault.load()).size,2);assert(!fs.readFileSync(path.join(root,'Data','keys.v1.secure')).includes('Example_Test'))
+  log('SAVE_KEYSTORE_OK')
+  await click('add','deepseek');await input('#profile','备用');await click('create','deepseek')
+  await input('[data-key="deepseek@备用"]','Example-Backup-2026');await click('save');assert.equal(db.size,3)
+  await click('filter','5');await input('[data-kind="label"]','示例');await input('[data-kind="variable"]','DEMO_API_KEY');await input('[data-key="~new"][type="password"]','Demo_Secret_2026')
+  await click('save');assert.equal(db.size,5)
+  await click('manage');await click('all');assert(await js("document.querySelector('[data-action=launch]').disabled"))
+  assert.equal(await js('selected.size'),4)
+  win.setContentSize(1090,720)
+  await shot('manage')
+  await click('export');await input('#pass','offline-test-2026');await input('#again','offline-test-2026');await click('writeBackup')
+  assert(fs.existsSync(path.join(qa,'demo.ckbackup')))
+  await click('remove','');await js("document.querySelector('#ack').click()");await click('delete');assert.equal(db.size,0)
+  await click('backup');await click('import');await input('#pass','offline-test-2026');await click('readBackup');await click('restore');assert.equal(db.size,5)
+  log('EXPORT_DELETE_IMPORT_OK')
+  await click('edit');await click('scan')
+  assert.equal(candidates.filter(r=>!r.reason).length,1)
+  await click('allSources');await click('stage');assert.equal(await js('draft.size'),1);await click('save');assert.equal(db.size,6)
+  await click('filter','12');win.setContentSize(876,630);await shot('narrow')
+  const widths=await js("Array.from(document.querySelectorAll('article')).every(x=>x.scrollWidth<=x.clientWidth+1)")
+  assert(widths)
+  await click('filter','-1')
+  assert(await js('document.querySelectorAll("article").length>=128'))
+  log('SCAN_AND_LAYOUT_OK')
+  log('ALL_OK')
+ }catch(e){log('FAILED '+e.name+' '+e.stack.split('\n').slice(0,4).join(' ').slice(0,300));await shot('error')}
+ app.exit(0)
+}

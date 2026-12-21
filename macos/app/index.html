@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本机 API 密钥助手</title><link rel="stylesheet" href="style.css"><script defer src="ui.js"></script>
+</head><body>
+<header><div id="brand"><svg width="31" height="34" viewBox="0 0 32 36" fill="none" stroke="#54e2cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="m10 17 4 4 8-9"/></svg><div>本机 API 密钥助手<small id="count">CloudKeyDesk</small></div></div>
+<div class="switch"><button id="edit" data-action="edit" class="active">填写密钥</button><button id="manage" data-action="manage">密钥管理</button></div>
+<div class="actions"><button data-action="backup">备份与恢复</button><button data-action="author">作者信息</button></div></header>
+<div id="shell"><aside><div class="search"><input id="query" aria-label="搜索平台" placeholder="搜索平台  ⌘ F" type="search" maxlength="55" autocomplete="off"></div><nav id="nav"></nav><div class="about"><span id="version"></span><span>本地加密</span></div></aside>
+<main><div id="head"></div><section id="rows" tabindex="-1" aria-live="off"></section><footer id="foot"></footer></main></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="title"></dialog>
+</body></html>

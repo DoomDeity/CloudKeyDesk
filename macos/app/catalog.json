@@ -1,0 +1,3471 @@
+{
+ "groups": [
+  "模型与 MaaS",
+  "模型平台",
+  "Coding Plan",
+  "视频",
+  "云平台凭据",
+  "自定义",
+  "笔记与知识库",
+  "搜索与网页",
+  "社媒数据",
+  "金融与企业",
+  "WorkBuddy",
+  "邮件与天气",
+  "语音",
+  "图片",
+  "剪辑",
+  "设计"
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  13,
+  3,
+  12,
+  14,
+  15,
+  4,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  5
+ ],
+ "cats": [
+  "模型与 MaaS",
+  "模型平台",
+  "Coding Plan",
+  "图片",
+  "视频",
+  "语音",
+  "剪辑",
+  "设计",
+  "云平台凭据",
+  "笔记与知识库",
+  "搜索与网页",
+  "社媒数据",
+  "金融与企业",
+  "邮件与天气",
+  "开发文档",
+  "编程工具登录",
+  "插件与本机工具",
+  "创作平台官网"
+ ],
+ "guides": [
+  [
+   "模型与 MaaS",
+   "minimax",
+   "MiniMax",
+   "API Key",
+   "按官方 MCP 文档配置 API Key 与地域，支持配音、图像及视频生成。",
+   "https://github.com/MiniMax-AI/MiniMax-MCP"
+  ],
+  [
+   "模型与 MaaS",
+   "bailian",
+   "阿里云百炼",
+   "百炼 API Key",
+   "One Key 服务可用百炼普通密钥，其他服务按需开通。请勿填入编程或订阅专属 Key。",
+   "https://help.aliyun.com/zh/model-studio/mcp-introduction"
+  ],
+  [
+   "模型与 MaaS",
+   "qianfan",
+   "百度千帆 · 百度搜索",
+   "千帆 API Key",
+   "在客户端配置百度搜索远程 MCP，使用有相应权限的千帆 API Key。",
+   "https://cloud.baidu.com/doc/qianfan/s/nmweljpt3"
+  ],
+  [
+   "模型与 MaaS",
+   "mistral",
+   "Mistral Studio",
+   "API Key",
+   "按工作区授权，核对智能体可访问的 Studio 资源。",
+   "https://docs.mistral.ai/resources/mcp"
+  ],
+  [
+   "模型平台",
+   "fal",
+   "fal.ai",
+   "OAuth 登录",
+   "生成素材选模型生成服务 mcp.fal.ai/mcp-relay。确认价格和上传范围。SDK 使用 FAL_KEY。",
+   "https://fal.ai/docs/documentation/setting-up/mcp"
+  ],
+  [
+   "模型平台",
+   "replicate",
+   "Replicate",
+   "按连接方式授权",
+   "用官方托管服务或自托管。REST API Token 入口在「模型平台」。",
+   "https://replicate.com/docs/reference/mcp/"
+  ],
+  [
+   "模型平台",
+   "hf",
+   "Hugging Face",
+   "账号授权",
+   "在 MCP 设置页选择模型、数据集和论文等工具，按客户端指引连接。",
+   "https://huggingface.co/mcp"
+  ],
+  [
+   "模型平台",
+   "modelscope",
+   "魔搭 ModelScope",
+   "Access Token",
+   "选用魔搭社区官方 MCP，按说明提供访问令牌。第三方托管服务可能另有要求。",
+   "https://modelscope.cn/mcp/servers/%40modelscope/modelscope-mcp-server"
+  ],
+  [
+   "模型平台",
+   "openrouter",
+   "OpenRouter",
+   "按工具授权",
+   "可查询模型、价格、评测和文档，并按服务权限进行推理测试。",
+   "https://openrouter.ai/blog/announcements/openrouter-mcp-server/"
+  ],
+  [
+   "模型平台",
+   "groq",
+   "GroqCloud",
+   "API Key",
+   "按 Groq 官方 MCP 仓库说明配置 GROQ_API_KEY。",
+   "https://github.com/groq/groq-mcp-server"
+  ],
+  [
+   "模型平台",
+   "vercel-ai",
+   "Vercel AI Gateway",
+   "账号授权",
+   "通过 Vercel MCP 调用 AI Gateway 模型时，请核对计费团队。",
+   "https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models"
+  ],
+  [
+   "Coding Plan",
+   "ark-agent",
+   "火山方舟 · Agent Plan",
+   "套餐专属 Key",
+   "适用于方舟图像、视频生成 MCP。请使用 Agent Plan 专属 Key，勿用方舟普通 Key。",
+   "https://docs.volcengine.com/docs/agent-toolkit/cli-and-mcp?lang=zh"
+  ],
+  [
+   "Coding Plan",
+   "glm-code",
+   "智谱 GLM · Coding Plan",
+   "套餐授权",
+   "联网搜索 MCP 使用有对应权益的编程套餐密钥。团队账号先核对权限。",
+   "https://docs.bigmodel.cn/cn/coding-plan/mcp/search-mcp-server"
+  ],
+  [
+   "Coding Plan",
+   "minimax-plan",
+   "MiniMax · 编程套餐",
+   "套餐授权",
+   "编程套餐的搜索、视觉工具按地区和套餐权益配置。影音生成请看普通 MiniMax 接口。",
+   "https://github.com/MiniMax-AI/MiniMax-Coding-Plan-MCP"
+  ],
+  [
+   "图片",
+   "",
+   "醒图专业版",
+   "本机连接器",
+   "在支持 STDIO 的客户端配置 retouchpro-mcp，先用照片副本验证。",
+   "https://www.npmjs.com/package/@hypic/retouchpro-mcp"
+  ],
+  [
+   "图片",
+   "bfl",
+   "FLUX · Black Forest Labs",
+   "账号授权",
+   "连接官方图像工具后选择计费组织。开发者 API 的密钥另行配置。",
+   "https://help.bfl.ai/articles/2286461195-what-is-the-flux-mcp"
+  ],
+  [
+   "图片",
+   "ideogram",
+   "Ideogram",
+   "账号授权",
+   "用工作区账号连接官方 MCP，消耗对应工作区额度。",
+   "https://developer.ideogram.ai/ideogram-api/mcp-server"
+  ],
+  [
+   "视频",
+   "",
+   "TapNow",
+   "浏览器登录",
+   "添加 TapNow MCP 后登录并授权画布访问，无需另填 API Key。",
+   "https://www.tapnow.ai/zh/mcp"
+  ],
+  [
+   "视频",
+   "flova",
+   "Flova",
+   "浏览器授权",
+   "按 Flova 的 MCP 或 CLI 流程授权创意空间。Agent Key 另有独立入口。",
+   "https://www.flova.ai/en/docs/features/integrations/creative-space/"
+  ],
+  [
+   "视频",
+   "higgsfield",
+   "Higgsfield",
+   "OAuth 登录",
+   "用账号授权 MCP。开发者 API 的 ID 与 Secret 只供直连。",
+   "https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp"
+  ],
+  [
+   "视频",
+   "heygen",
+   "HeyGen",
+   "OAuth 登录",
+   "添加远程连接器并登录 HeyGen，MCP 无需另填平台 Key。",
+   "https://developers.heygen.com/docs/mcp"
+  ],
+  [
+   "视频",
+   "runway",
+   "Runway",
+   "账号授权",
+   "生成媒体选择 mcp.runwayml.com。Runway Dev MCP 用于查询任务、路由和文档，二者分开。",
+   "https://docs.dev.runwayml.com/guides/mcp/"
+  ],
+  [
+   "视频",
+   "libtv",
+   "LibTV",
+   "OAuth 登录",
+   "按官方插件说明添加远程 MCP，通过浏览器授权。直接使用 Skill 时可选 Access Key。",
+   "https://github.com/liblib-ai/marketplace"
+  ],
+  [
+   "视频",
+   "kling",
+   "可灵 Kling",
+   "账号授权",
+   "按账号所在地区选择可用的可灵 MCP。国内开发者接口另用同一应用的 AK / SK。",
+   "https://kling.ai/app/mcp/guide"
+  ],
+  [
+   "视频",
+   "vidu",
+   "Vidu",
+   "API Key",
+   "按 Vidu 教程配置本地 MCP 服务，核对密钥所属站点、接口权限和额度。",
+   "https://platform.vidu.com/docs/api-reference/other-documentation/mcp/mcp-guide"
+  ],
+  [
+   "视频",
+   "hifly",
+   "飞影数字人",
+   "OAuth 或 Token",
+   "在助手里连接飞影，选账号授权或按官方要求使用接口令牌。",
+   "https://hifly.cc/study/vocation/all/codex-hifly-mcp.html"
+  ],
+  [
+   "视频",
+   "workrally",
+   "腾讯 WorkRally",
+   "CLI 连接 MCP",
+   "官方 CLI 可调用 WorkRally MCP 工具。按 CLI 说明配置密钥，未确认可直接粘贴的通用远程地址。",
+   "https://github.com/Tencent/workrally/"
+  ],
+  [
+   "视频",
+   "ltx",
+   "LTX",
+   "浏览器授权",
+   "通过官方托管 MCP 登录并选择计费组织。继续使用开发者接口时单独配置 LTX Key。",
+   "https://github.com/Lightricks/ltx-cursor-plugin"
+  ],
+  [
+   "视频",
+   "luma",
+   "Luma",
+   "OAuth 或 API Key",
+   "按客户端能力选择登录授权或密钥方式，确认工作区及生成费用。",
+   "https://lumalabs.ai/mcp"
+  ],
+  [
+   "语音",
+   "elevenlabs",
+   "ElevenLabs",
+   "API Key",
+   "在「语音」保存密钥，按官方 MCP 说明向连接器提供 ELEVENLABS_API_KEY。",
+   "https://github.com/elevenlabs/elevenlabs-mcp"
+  ],
+  [
+   "语音",
+   "fish",
+   "Fish Audio",
+   "OAuth 登录",
+   "用 Fish Audio 账号授权 MCP。API 直连另用 FISH_API_KEY。",
+   "https://docs.fish.audio/overview/mcp"
+  ],
+  [
+   "语音",
+   "cartesia",
+   "Cartesia",
+   "登录或 API Key",
+   "托管服务使用账号登录。本地运行时按官方包说明配置密钥。",
+   "https://www.cartesia.ai/mcp"
+  ],
+  [
+   "语音",
+   "assembly",
+   "AssemblyAI",
+   "OAuth 或 API Key",
+   "语音转写与分析使用 mcp.assemblyai.com/mcp，文档查询服务另列在官方说明中。",
+   "https://www.assemblyai.com/changelog"
+  ],
+  [
+   "剪辑",
+   "",
+   "剪映",
+   "本机客户端",
+   "按官网配置剪映 MCP，在本机登录剪映，先核对草稿读取范围。",
+   "https://www.jianying.com/?page=mcp&tab=other"
+  ],
+  [
+   "剪辑",
+   "bibigpt",
+   "BibiGPT",
+   "OAuth 或 Token",
+   "用于音视频摘要。支持网页登录的客户端可授权，其他客户端可按文档设置 API Token。",
+   "https://bibigpt.co/en/agent"
+  ],
+  [
+   "剪辑",
+   "shotstack",
+   "Shotstack",
+   "OAuth 或 API Key",
+   "连接远程剪辑工具。请核对沙盒和正式环境，正式渲染可能收费。",
+   "https://shotstack.io/docs/guide/agents/mcp-server/"
+  ],
+  [
+   "剪辑",
+   "creatomate",
+   "Creatomate",
+   "浏览器授权",
+   "托管 MCP 登录后按提示选择项目。REST 接口单独使用项目 API Key。",
+   "https://creatomate.com/docs/fundamentals/getting-started/mcp-integration"
+  ],
+  [
+   "剪辑",
+   "volc-vod",
+   "火山点播 · 云剪辑",
+   "AK / SK",
+   "通过 VOD MCP 配置火山引擎凭据，可按需启用剪辑工具。",
+   "https://docs.volcengine.com/docs/video-on-demand/vod-mcp-integration-guide?lang=en"
+  ],
+  [
+   "设计",
+   "figma",
+   "Figma",
+   "账号授权",
+   "连接设计文件时按客户端提示授权。独立 REST API 令牌仅用于自有接口调用。",
+   "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/"
+  ],
+  [
+   "设计",
+   "",
+   "Canva",
+   "账号授权",
+   "在支持的客户端中登录 Canva，核对团队及设计访问范围，勿复制网页登录凭证。",
+   "https://www.canva.com/resources/connect-canva-to-ai-agent/"
+  ],
+  [
+   "云平台凭据",
+   "iam",
+   "火山引擎 · 通用云服务",
+   "OAuth 或本机配置",
+   "远程服务使用账号授权。本机 ve mcp 使用自身配置，是否需要 AK/SK 取决于本地配置。",
+   "https://docs.volcengine.com/docs/agent-toolkit/cli-and-mcp?lang=zh"
+  ],
+  [
+   "云平台凭据",
+   "aliyun",
+   "阿里云 OpenAPI",
+   "按部署方式授权",
+   "按阿里云官方说明选择配置文件等凭据来源。不要向客户端提供主账号密钥。",
+   "https://github.com/aliyun/alibabacloud-api-mcp-server/blob/main/README-EN.md"
+  ],
+  [
+   "笔记与知识库",
+   "",
+   "Plaud",
+   "账号授权",
+   "按区域选择连接器，使用录音所属账号登录，只授权必要的笔记范围。",
+   "https://support.plaud.ai/hc/en-us/articles/57751078986265-Plaud-MCP"
+  ],
+  [
+   "笔记与知识库",
+   "getnote",
+   "得到大脑",
+   "应用凭据",
+   "按服务端指引配置 MCP。开发者 OpenAPI 使用同一应用的 API Key 和 Client ID。",
+   "https://doc.biji.com/docs/FmYfw0yXsiXdTtkVzhLcuX8lnxd"
+  ],
+  [
+   "笔记与知识库",
+   "siyuan",
+   "思源笔记",
+   "实例授权",
+   "支持内置 MCP 的版本使用实例的 /mcp 路径，按版本配置 API Token 等授权。请核对工作空间。",
+   "https://github.com/siyuan-note/siyuan/issues/19867"
+  ],
+  [
+   "笔记与知识库",
+   "ima",
+   "腾讯 ima",
+   "按客户端授权",
+   "按客户端指引核对账号与授权。OpenAPI 使用 API Key 和 Client ID。",
+   "https://ima.qq.com/agent-interface"
+  ],
+  [
+   "笔记与知识库",
+   "lexiang",
+   "腾讯乐享",
+   "OAuth 或访问令牌",
+   "优先使用账号授权。选用访问令牌时核对企业、知识库和有效期。",
+   "https://developer.cloud.tencent.com/mcp/server/11802"
+  ],
+  [
+   "笔记与知识库",
+   "notion",
+   "Notion",
+   "OAuth 登录",
+   "官方托管 MCP 通过授权连接工作区。独立 API 令牌供自己的应用使用。",
+   "https://developers.notion.com/docs/mcp"
+  ],
+  [
+   "笔记与知识库",
+   "feishu",
+   "飞书 / Lark",
+   "应用或用户授权",
+   "使用官方 OpenAPI MCP，按所需操作授权应用或用户，仅开通必要工具。",
+   "https://github.com/larksuite/lark-openapi-mcp"
+  ],
+  [
+   "搜索与网页",
+   "anysearch",
+   "AnySearch",
+   "API Key",
+   "使用官方 MCP 服务，按指引配置 ANYSEARCH_API_KEY。",
+   "https://github.com/anysearch-ai/anysearch-mcp-server"
+  ],
+  [
+   "搜索与网页",
+   "jina",
+   "Jina AI",
+   "按接口授权",
+   "添加 mcp.jina.ai 服务，需鉴权时按官方说明提供 Jina Key。",
+   "https://docs.jina.ai/"
+  ],
+  [
+   "搜索与网页",
+   "serpapi",
+   "SerpApi",
+   "API Key",
+   "按官方指南连接 SerpApi，勿把带凭据的完整配置地址发到聊天。",
+   "https://serpapi.com/integrations/mcp"
+  ],
+  [
+   "搜索与网页",
+   "sgai",
+   "ScrapeGraphAI",
+   "API Key",
+   "使用官方托管 MCP，按说明在客户端的安全配置中提供开发者密钥。",
+   "https://scrapegraphai.com/blog/scrapegraphai-mcp-server"
+  ],
+  [
+   "搜索与网页",
+   "tavily",
+   "Tavily",
+   "按客户端授权",
+   "按官方接入步骤选择远程或本地方式，避免分享含密钥的 URL。",
+   "https://docs.tavily.com/documentation/mcp"
+  ],
+  [
+   "搜索与网页",
+   "exa",
+   "Exa",
+   "按服务授权",
+   "通过官方 MCP 搜索网页与代码。需要个人额度时按服务提示配置 API Key。",
+   "https://docs.exa.ai/reference/exa-mcp"
+  ],
+  [
+   "搜索与网页",
+   "firecrawl",
+   "Firecrawl",
+   "账号或 API Key",
+   "连接官方服务以读取、提取和抓取网页。请先核对目标范围。",
+   "https://docs.firecrawl.dev/mcp-server"
+  ],
+  [
+   "搜索与网页",
+   "brave",
+   "Brave Search",
+   "API Key",
+   "配置官方搜索服务，使用 Brave Search API 的订阅密钥。",
+   "https://github.com/brave/brave-search-mcp-server"
+  ],
+  [
+   "搜索与网页",
+   "perplexity",
+   "Perplexity",
+   "API Key",
+   "按官方 MCP 配置 Perplexity 的 API Key，网页订阅登录单独管理。",
+   "https://github.com/perplexityai/modelcontextprotocol"
+  ],
+  [
+   "社媒数据",
+   "scrapecreators",
+   "ScrapeCreators",
+   "API Key",
+   "按 MCP 集成文档配置账号的开发者密钥。仅启用需要的数据服务。",
+   "https://docs.scrapecreators.com/integrations/mcp/"
+  ],
+  [
+   "社媒数据",
+   "redfox",
+   "红狐 RedFox",
+   "API Key",
+   "选择对应社媒平台的 MCP。官方支持本机标准输入输出或远程 HTTP 接入。",
+   "https://github.com/redfox-data/redfox-mcp"
+  ],
+  [
+   "社媒数据",
+   "lingzao",
+   "灵造 AI",
+   "API Key",
+   "按官方说明优先用请求头配置。不要转发带密钥的地址。",
+   "https://ai-mix.chuhaibang.com/open-api/mcp"
+  ],
+  [
+   "社媒数据",
+   "apify",
+   "Apify",
+   "OAuth 或 Token",
+   "官方远程服务可登录授权。本地方式使用限定权限的 API Token。",
+   "https://docs.apify.com/platform/integrations/mcp"
+  ],
+  [
+   "金融与企业",
+   "yicai",
+   "第一财经｜新1线·知城",
+   "API Key",
+   "按知城指南获取 MCP 配置。使用金融证券分组的知城密钥，不复制整段配置到密钥框。",
+   "https://www.datayicai.com/reports/mcp"
+  ],
+  [
+   "金融与企业",
+   "jin10",
+   "金十数据",
+   "MCP Token",
+   "在智能开放平台申请 MCP Token。仅当已确认凭据类型时才使用，不能默认复用其他产品的 Key。",
+   "https://mcp.jin10.com/app/doc.html"
+  ],
+  [
+   "金融与企业",
+   "ths",
+   "同花顺 iFinD",
+   "按产品授权",
+   "进入 iFinD MCP 服务核对金融数据权限和专用凭据。其他同花顺产品的密钥不保证通用。",
+   "https://mcp.51ifind.com/"
+  ],
+  [
+   "金融与企业",
+   "qcc",
+   "企查查",
+   "API Key",
+   "按目标客户端选择官方接入指南，确认智能体平台的 API Key 和使用权限。",
+   "https://agent.qcc.com/guide?platform=qianwen"
+  ],
+  [
+   "金融与企业",
+   "tushare",
+   "Tushare Pro",
+   "按账号配置",
+   "在个人中心查看 MCP 配置，切勿转发含 Token 的配置地址。",
+   "https://tushare.pro/document/1?doc_id=553"
+  ],
+  [
+   "金融与企业",
+   "alphavantage",
+   "Alpha Vantage",
+   "按服务授权",
+   "按官网配置金融数据访问权限。核对实时与历史数据的授权。",
+   "https://mcp.alphavantage.co/"
+  ],
+  [
+   "邮件与天气",
+   "resend",
+   "Resend",
+   "OAuth 登录",
+   "用账号授权远程 MCP，确认允许的邮件操作。API 调用另用 Resend 密钥。",
+   "https://resend.com/docs/mcp-server"
+  ],
+  [
+   "开发文档",
+   "deepgram",
+   "Deepgram · 文档查询",
+   "仅查开发文档",
+   "此 MCP 用于检索开发文档。语音转写和合成仍需使用 API 或 CLI。",
+   "https://developers.deepgram.com/developer-tools/agentic-tools"
+  ],
+  [
+   "开发文档",
+   "openai",
+   "OpenAI · 开发文档",
+   "文档查询",
+   "官方 Docs MCP 用于查询开发文档。生成内容需另外使用 API。",
+   "https://developers.openai.com/learn/docs-mcp"
+  ],
+  [
+   "开发文档",
+   "gemini",
+   "Gemini · 开发文档",
+   "文档查询",
+   "Gemini Docs MCP 提供文档检索，地址为 gemini-api-docs-mcp.dev。调用模型请使用项目密钥。",
+   "https://ai.google.dev/gemini-api/docs/api-key"
+  ],
+  [
+   "编程工具登录",
+   "openai",
+   "Codex",
+   "账号登录或 API Key",
+   "在 Codex 中按需登录 ChatGPT 或使用 API。若选 API，可在「模型与 MaaS」保存 OpenAI 项目密钥。",
+   "https://developers.openai.com/codex/auth"
+  ],
+  [
+   "编程工具登录",
+   "claude",
+   "Claude Code",
+   "账号登录或 API Key",
+   "订阅由 Claude Code 登录。使用独立 API 时保管 Anthropic Console 密钥。",
+   "https://code.claude.com/docs/en/authentication"
+  ],
+  [
+   "编程工具登录",
+   "",
+   "GitHub Copilot",
+   "账号登录",
+   "在编辑器中登录已开通 Copilot 的 GitHub 账号，不要把个人令牌当作订阅密钥。",
+   "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension"
+  ],
+  [
+   "插件与本机工具",
+   "looki",
+   "Looki",
+   "插件登录",
+   "选择账号所在地区的插件并在手机授权。开发者 API Key 另存于笔记与记忆。",
+   "https://www.looki.ai/blogs/news/looki-for-codex"
+  ],
+  [
+   "插件与本机工具",
+   "ticnote",
+   "TicNote",
+   "连接器或 Skill",
+   "在客户端选 TicNote 连接器授权。直连 API 或 Skill 时按官方说明配置。",
+   "https://www.ticnote.cn/zh/skill"
+  ],
+  [
+   "插件与本机工具",
+   "",
+   "美图秀秀与 Wink",
+   "客户端或 CLI",
+   "请按已安装工具的登录提示授权。美图开放平台和开拍密钥分别配置。",
+   "https://github.com/meitu/meitu-cli"
+  ],
+  [
+   "创作平台官网",
+   "",
+   "花生 AI",
+   "网页",
+   "文案转视频。未核实独立密钥或官方 MCP，请从官网登录。",
+   "https://www.huasheng.cn/home"
+  ],
+  [
+   "创作平台官网",
+   "",
+   "Nova AI",
+   "网页",
+   "山海星辰的短剧、漫剧和视频平台。独立 API 与 MCP 待确认。",
+   "https://nova.shanhaix.com/"
+  ],
+  [
+   "创作平台官网",
+   "",
+   "TrackBox",
+   "网页",
+   "影视团队的 AI 工作台。独立 API 与 MCP 待确认。",
+   "https://trackboxai.com/"
+  ]
+ ],
+ "sites": [
+  {
+   "no": 1,
+   "id": "bailian",
+   "group": 0,
+   "title": "阿里云百炼 · 通义",
+   "hint": "北京业务空间的 DashScope Key。万相等原生接口另选路径。",
+   "url": "https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key",
+   "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+   "names": [
+    "DASHSCOPE_API_KEY"
+   ],
+   "tags": "对话 生图 视频 转写 合成",
+   "docs": "https://help.aliyun.com/zh/model-studio/base-url",
+   "anth": "https://dashscope.aliyuncs.com/apps/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 2,
+   "id": "ark",
+   "group": 0,
+   "title": "字节 · 火山方舟",
+   "hint": "北京普通 Key，Seedance 可共用。个人 Coding Plan 另选地址。",
+   "url": "https://console.volcengine.com/ark/region:cn-beijing/apiKey?apikey=%7B%7D",
+   "endpoint": "https://ark.cn-beijing.volces.com/api/v3",
+   "names": [
+    "ARK_API_KEY"
+   ],
+   "tags": "对话 生图 视频",
+   "docs": "https://docs.volcengine.com/docs/ark/iam-api-key-best-practices?lang=zh",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 3,
+   "id": "tokenhub",
+   "group": 0,
+   "title": "腾讯云 TokenHub · 混元",
+   "hint": "普通 API Key，勿填 Key ID 或云账号 SecretId。注意地域。",
+   "url": "https://console.cloud.tencent.com/tokenhub/apikey",
+   "endpoint": "https://tokenhub.tencentmaas.com/v1",
+   "names": [
+    "TOKENHUB_API_KEY"
+   ],
+   "tags": "对话 生图 视频 音乐 转写 合成",
+   "docs": "https://cloud.tencent.com/document/product/1823/130090",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 4,
+   "id": "kimi",
+   "group": 0,
+   "title": "Kimi 月之暗面",
+   "hint": "普通开放平台，按量付费。Kimi Code 另填在「Coding Plan」。",
+   "url": "https://platform.moonshot.cn/console/api-keys",
+   "endpoint": "https://api.moonshot.cn/v1",
+   "names": [
+    "MOONSHOT_API_KEY"
+   ],
+   "tags": "对话",
+   "docs": "https://www.kimi.com/help/kimi-api/api-troubleshooting",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 5,
+   "id": "deepseek",
+   "group": 0,
+   "title": "DeepSeek",
+   "hint": "普通调用和编程工具共用此项。协议不同，密钥相同。",
+   "url": "https://platform.deepseek.com/api_keys",
+   "endpoint": "https://api.deepseek.com",
+   "names": [
+    "DEEPSEEK_API_KEY"
+   ],
+   "tags": "对话",
+   "docs": "https://api-docs.deepseek.com/zh-cn/",
+   "anth": "https://api.deepseek.com/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 6,
+   "id": "glm",
+   "group": 0,
+   "title": "智谱 GLM",
+   "hint": "国内 BigModel 标准 API。个人、团队编程套餐另填。",
+   "url": "https://bigmodel.cn/usercenter/proj-mgmt/apikeys",
+   "endpoint": "https://open.bigmodel.cn/api/paas/v4",
+   "names": [
+    "ZHIPUAI_API_KEY"
+   ],
+   "tags": "对话 生图 视频 转写 合成",
+   "docs": "https://docs.bigmodel.cn/cn/coding-plan/notice/api-key-management",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 7,
+   "id": "minimax",
+   "group": 0,
+   "title": "MiniMax",
+   "hint": "国内按量付费接口密钥，勿填订阅 Key 或 Admin Key。",
+   "url": "https://platform.minimax.cn/user-center/basic-information/interface-key",
+   "endpoint": "https://api.minimax.cn/v1",
+   "names": [
+    "MINIMAX_API_KEY"
+   ],
+   "tags": "对话 生图 视频 转写 合成",
+   "docs": "https://platform.minimaxi.com/docs/guides/quickstart-preparation",
+   "anth": "https://api.minimax.cn/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 8,
+   "id": "mimo",
+   "group": 0,
+   "title": "小米 MiMo",
+   "hint": "按量付费用 sk- 开头的 Key。tp- 和 ttp- 属于套餐。",
+   "url": "https://mimo.mi.com/platform/console/api-keys",
+   "endpoint": "https://api.xiaomimimo.com/v1",
+   "names": [
+    "MIMO_API_KEY"
+   ],
+   "tags": "对话 转写 合成",
+   "docs": "https://mimo.mi.com/platform/docs/zh-CN/quick-start/first-api-call",
+   "anth": "https://api.xiaomimimo.com/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 9,
+   "id": "step",
+   "group": 0,
+   "title": "阶跃星辰 StepFun",
+   "hint": "语言、图像和 StepAudio 可用同一把普通 Key，按模型授权。",
+   "url": "https://platform.stepfun.com/interface-key",
+   "endpoint": "https://api.stepfun.com/v1",
+   "names": [
+    "STEP_API_KEY"
+   ],
+   "tags": "对话 生图 音乐 音效 转写 合成",
+   "docs": "https://platform.stepfun.com/",
+   "anth": "https://api.stepfun.com",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 10,
+   "id": "qianfan",
+   "group": 0,
+   "title": "百度千帆 · 文心",
+   "hint": "使用支持千帆 V2 的 API Key，保留完整前缀及斜杠。",
+   "url": "https://console.bce.baidu.com/iam/#/iam/apikey/list",
+   "endpoint": "https://qianfan.baidubce.com/v2",
+   "names": [
+    "QIANFAN_API_KEY"
+   ],
+   "tags": "对话",
+   "docs": "https://cloud.baidu.com/doc/qianfan-api/s/Vmwbk715n",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 11,
+   "id": "spark",
+   "group": 0,
+   "title": "讯飞星火 · HTTP",
+   "hint": "填对应版本的 APIPassword。X1 专用域名请按文档单独设置。",
+   "url": "https://console.xfyun.cn/",
+   "endpoint": "https://spark-api-open.xf-yun.com/v1",
+   "names": [
+    "SPARK_API_PASSWORD"
+   ],
+   "tags": "对话",
+   "docs": "https://www.xfyun.cn/doc/spark/HTTP调用文档.html",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "APIPassword"
+   ],
+   "openai": true
+  },
+  {
+   "no": 12,
+   "id": "siliconflow",
+   "group": 1,
+   "title": "硅基流动 SiliconFlow",
+   "hint": "使用中国站 API 密钥。按模型确认可用范围和计费。",
+   "url": "https://cloud.siliconflow.cn/account/ak",
+   "endpoint": "https://api.siliconflow.cn/v1",
+   "names": [
+    "SILICONFLOW_API_KEY"
+   ],
+   "tags": "对话 生图 视频 转写 合成",
+   "docs": "https://docs.siliconflow.cn/docs/userguide/quickstart",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 13,
+   "id": "modelscope",
+   "group": 1,
+   "title": "魔搭 ModelScope",
+   "hint": "使用个人中心的访问令牌（Access Token）。调用支持的模型时，用这枚令牌作 API Key。",
+   "url": "https://modelscope.cn/my/myaccesstoken",
+   "endpoint": "https://api-inference.modelscope.cn/v1",
+   "names": [
+    "MODELSCOPE_API_TOKEN"
+   ],
+   "tags": "对话",
+   "docs": "https://www.modelscope.cn/headlines/article/436665",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "访问令牌"
+   ],
+   "openai": true
+  },
+  {
+   "no": 14,
+   "id": "bailian-code",
+   "group": 2,
+   "title": "阿里百炼 Coding Plan",
+   "hint": "已有 Coding Plan 使用专属 Key。Token Plan 请另选下方入口。",
+   "url": "https://bailian.console.aliyun.com/cn-beijing/subscription/coding-plan",
+   "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
+   "names": [
+    "BAILIAN_CODING_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://help.aliyun.com/zh/model-studio/base-url",
+   "anth": "https://coding.dashscope.aliyuncs.com/apps/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 15,
+   "id": "bailian-plan",
+   "group": 2,
+   "title": "阿里百炼 Token Plan · 个人",
+   "hint": "使用个人订阅的专属 Key。与 Coding Plan 前缀相似，请核对。",
+   "url": "https://bailian.console.aliyun.com/cn-beijing/subscription/token-plan/personal",
+   "endpoint": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+   "names": [
+    "BAILIAN_PLAN_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://help.aliyun.com/zh/model-studio/token-plan-faq",
+   "anth": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 16,
+   "id": "bailian-team",
+   "group": 2,
+   "title": "阿里百炼 Token Plan · 团队",
+   "hint": "使用团队分配的 Key。请在「我的订阅」核对团队地址。",
+   "url": "https://bailian.console.aliyun.com/cn-beijing/subscription/uac-admin/organization/members/list",
+   "endpoint": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+   "names": [
+    "BAILIAN_TEAM_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://help.aliyun.com/zh/model-studio/base-url",
+   "anth": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 17,
+   "id": "ark-code",
+   "group": 2,
+   "title": "字节方舟 Coding · 个人",
+   "hint": "复用「模型与 MaaS」的方舟 Key。仅限已订阅用户在支持的工具中使用。",
+   "url": "https://ark.volcengine.com/region:cn-beijing/openManagement?advancedActiveKey=subscribe",
+   "endpoint": "https://ark.cn-beijing.volces.com/api/coding/v3",
+   "names": [
+    "ARK_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://docs.volcengine.com/docs/ark/iam-api-key-best-practices?lang=zh",
+   "anth": "https://ark.cn-beijing.volces.com/api/coding",
+   "alias": "ark",
+   "ref": "火山方舟",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 18,
+   "id": "ark-agent",
+   "group": 2,
+   "title": "字节方舟 Agent Plan",
+   "hint": "使用 Agent Plan 专属 Key，勿填方舟普通 Key。",
+   "url": "https://ark.volcengine.com/region:cn-beijing/subscription/agent-plan",
+   "endpoint": "https://ark.cn-beijing.volces.com/api/plan/v3",
+   "names": [
+    "ARK_AGENT_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://docs.volcengine.com/docs/ark/agent-plan-personal-other-tools?lang=zh",
+   "anth": "https://ark.cn-beijing.volces.com/api/plan",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 19,
+   "id": "tokenhub-plan",
+   "group": 2,
+   "title": "腾讯 Token Plan",
+   "hint": "通用与 Hy 个人套餐共用一把 sk-tp- 开头的 Key。",
+   "url": "https://console.cloud.tencent.com/tokenhub/tokenplan",
+   "endpoint": "https://tokenhub.tencentmaas.com/plan/v3",
+   "names": [
+    "TOKENHUB_PLAN_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://cloud.tencent.com/document/product/1823/130119",
+   "anth": "https://tokenhub.tencentmaas.com/plan/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 20,
+   "id": "tokenhub-code",
+   "group": 2,
+   "title": "腾讯 Coding Plan",
+   "hint": "已有 Coding Plan 用 sk-sp- 开头的专属 Key。",
+   "url": "https://console.cloud.tencent.com/tokenhub/codingplan",
+   "endpoint": "https://api.lkeap.cloud.tencent.com/coding/v3",
+   "names": [
+    "TOKENHUB_CODING_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://cloud.tencent.com/document/product/1823/130092",
+   "anth": "https://api.lkeap.cloud.tencent.com/coding/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 21,
+   "id": "kimi-code",
+   "group": 2,
+   "title": "Kimi Code",
+   "hint": "仅填 Kimi Code 控制台的 Key，勿填普通开放平台 Key。",
+   "url": "https://www.kimi.com/code/console",
+   "endpoint": "https://api.kimi.com/coding/v1",
+   "names": [
+    "KIMI_CODE_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://www.kimi.com/code/docs/",
+   "anth": "https://api.kimi.com/coding",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 22,
+   "id": "glm-code",
+   "group": 2,
+   "title": "GLM Coding · 个人",
+   "hint": "个人订阅或体验卡。历史兼容 Key 可在标准与个人两项复用。",
+   "url": "https://bigmodel.cn/apikey/coding-plan-per",
+   "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4",
+   "names": [
+    "GLM_CODING_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://docs.bigmodel.cn/cn/coding-plan/notice/api-key-management",
+   "anth": "https://open.bigmodel.cn/api/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 23,
+   "id": "glm-team",
+   "group": 2,
+   "title": "GLM Coding · 团队",
+   "hint": "团队成员在「我的套餐」获取，注意团队超额付费设置。",
+   "url": "https://bigmodel.cn/apikey/coding-plan-team",
+   "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4",
+   "names": [
+    "GLM_TEAM_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://docs.bigmodel.cn/cn/coding-plan/quick-start",
+   "anth": "https://open.bigmodel.cn/api/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 24,
+   "id": "minimax-plan",
+   "group": 2,
+   "title": "MiniMax M Plan",
+   "hint": "订阅管理中的订阅 Key。虽与普通 API 地址相同，权益分开。",
+   "url": "https://platform.minimax.cn/user-center/payment/token-plan",
+   "endpoint": "https://api.minimax.cn/v1",
+   "names": [
+    "MINIMAX_PLAN_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://platform.minimaxi.com/docs/m-plan/quickstart",
+   "anth": "https://api.minimax.cn/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 25,
+   "id": "mimo-plan",
+   "group": 2,
+   "title": "MiMo Token Plan · 个人",
+   "hint": "个人版专属 tp- 开头密钥，使用中国区套餐地址。",
+   "url": "https://mimo.mi.com/platform/token-plan",
+   "endpoint": "https://token-plan-cn.xiaomimimo.com/v1",
+   "names": [
+    "MIMO_PLAN_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://mimo.mi.com/platform/docs/zh-CN/quick-start/first-api-call",
+   "anth": "https://token-plan-cn.xiaomimimo.com/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 26,
+   "id": "mimo-team",
+   "group": 2,
+   "title": "MiMo Token Plan · 团队",
+   "hint": "团队版专属 ttp- 开头密钥，勿与个人版混用。",
+   "url": "https://mimo.mi.com/platform/token-plan?edition=TEAM",
+   "endpoint": "https://token-plan-cn.xiaomimimo.com/v1",
+   "names": [
+    "MIMO_TEAM_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://mimo.mi.com/platform/docs/zh-CN/quick-start/first-api-call",
+   "anth": "https://token-plan-cn.xiaomimimo.com/anthropic",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 27,
+   "id": "step-plan",
+   "group": 2,
+   "title": "阶跃星辰 Step Plan",
+   "hint": "订阅专用。提供 Anthropic 地址，其他协议请核对订阅页。",
+   "url": "https://platform.stepfun.com/plan-usage",
+   "endpoint": "按 Step Plan 控制台核对协议与地址",
+   "names": [
+    "STEP_PLAN_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://platform.stepfun.com/cookbook/claude-key-setup",
+   "anth": "https://api.stepfun.com/step_plan",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 28,
+   "id": "qianfan-plan",
+   "group": 2,
+   "title": "千帆 Token Plan · 个人",
+   "hint": "在「我的订阅」中获取个人版专用 API Key。",
+   "url": "https://console.bce.baidu.com/qianfan/",
+   "endpoint": "https://qianfan.baidubce.com/v2/tokenplan/personal",
+   "names": [
+    "QIANFAN_TOKEN_PLAN_PERSONAL_API_KEY"
+   ],
+   "tags": "订阅",
+   "docs": "https://cloud.baidu.com/doc/qianfan/s/jmrad57oj?tab=guide",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "套餐专用 Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 29,
+   "id": "wan",
+   "group": 3,
+   "title": "Wan · 通义万相",
+   "hint": "共用阿里云百炼普通 Key。选择同地域、同业务空间的密钥，调用万相原生接口。",
+   "url": "https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key",
+   "endpoint": "按地域和业务空间选择万相原生接口",
+   "names": [
+    "DASHSCOPE_API_KEY"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://help.aliyun.com/zh/model-studio/text-to-video-guide",
+   "anth": "",
+   "alias": "bailian",
+   "ref": "阿里云百炼",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 30,
+   "id": "seedance",
+   "group": 3,
+   "title": "Seedance · 豆包视频生成",
+   "hint": "共用火山方舟普通 Key。先确认已开通目标视频模型，调用时选择相应模型或接入点。",
+   "url": "https://console.volcengine.com/ark/region:cn-beijing/apiKey?apikey=%7B%7D",
+   "endpoint": "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks",
+   "names": [
+    "ARK_API_KEY"
+   ],
+   "tags": "视频",
+   "docs": "https://docs.volcengine.com/docs/ark/video-generation-tutorial?lang=zh",
+   "anth": "",
+   "alias": "ark",
+   "ref": "火山方舟",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 31,
+   "id": "xiaoyunque",
+   "group": 3,
+   "title": "小云雀 · 火山视觉",
+   "hint": "使用火山视觉签名接口时，共用云平台凭据中的 AK 和 SK。需单独开通小云雀服务。",
+   "url": "https://console.volcengine.com/iam/keymanage",
+   "endpoint": "https://visual.volcengineapi.com",
+   "names": [
+    "VOLCENGINE_ACCESS_KEY",
+    "VOLCENGINE_SECRET_KEY"
+   ],
+   "tags": "视频",
+   "docs": "https://docs.volcengine.com/docs/jimeng-ai/xiaoyunque-short-drama-agent-video-generation-seedance20720p?lang=zh",
+   "anth": "",
+   "alias": "iam",
+   "ref": "火山 AK/SK",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 32,
+   "id": "speech",
+   "group": 12,
+   "title": "豆包语音",
+   "hint": "新版 default 项目用 X-Api-Key，另按接口指定资源 ID。",
+   "url": "https://console.volcengine.com/speech/new/setting/apikeys?projectName=default",
+   "endpoint": "https://openspeech.bytedance.com",
+   "names": [
+    "DOUBAO_SPEECH_API_KEY"
+   ],
+   "tags": "转写 合成 音效",
+   "docs": "https://docs.volcengine.com/docs/doubao-voice/console-guidance?lang=zh",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 33,
+   "id": "vidu",
+   "group": 3,
+   "title": "Vidu · 生数科技",
+   "hint": "只填原始 Key，调用时由程序按接口设置 Authorization。",
+   "url": "https://platform.vidu.cn/",
+   "endpoint": "https://api.vidu.cn/ent/v2",
+   "names": [
+    "VIDU_API_KEY"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://platform.vidu.cn/docs/text-to-video",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 34,
+   "id": "kling",
+   "group": 3,
+   "title": "可灵 Kling · 国内直连",
+   "hint": "同一应用的两项凭据。需程序签发 JWT，走腾讯渠道无需再填。",
+   "url": "https://app.klingai.com/cn/dev",
+   "endpoint": "按国内开发者控制台选择服务地址并签名",
+   "names": [
+    "KLING_ACCESS_KEY",
+    "KLING_SECRET_KEY"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://app.klingai.com/cn/dev",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "Access Key",
+    "Secret Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 35,
+   "id": "xfvoice",
+   "group": 12,
+   "title": "讯飞语音 · 签名方式",
+   "hint": "同一应用的三项凭据。听写与合成分别开通，按接口签名。",
+   "url": "https://console.xfyun.cn/",
+   "endpoint": "按听写或在线语音合成的接口文档配置",
+   "names": [
+    "XFYUN_APP_ID",
+    "XFYUN_API_KEY",
+    "XFYUN_API_SECRET"
+   ],
+   "tags": "转写 合成",
+   "docs": "https://www.xfyun.cn/doc/tts/online_tts/API.html",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "APPID",
+    "APIKey",
+    "APISecret"
+   ],
+   "openai": false
+  },
+  {
+   "no": 36,
+   "id": "libtv",
+   "group": 3,
+   "title": "LibTV",
+   "hint": "用 LibTV 的 Access Key。只需一个值，勿填其他平台的 AK/SK。",
+   "url": "https://www.libtv.com/",
+   "endpoint": "https://im.liblib.tv",
+   "names": [
+    "LIBTV_ACCESS_KEY"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://github.com/libtv-labs/libtv-skills",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "Access Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 37,
+   "id": "flova",
+   "group": 3,
+   "title": "Flova",
+   "hint": "设置 → Agent 密钥。变量供适配程序读取，已登录官方 CLI 可跳过。",
+   "url": "https://www.flova.ai/zh-CN/",
+   "endpoint": "Flova Agent Key · CLI 不保证自动读取此变量",
+   "names": [
+    "FLOVA_API_KEY"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://www.flova.ai/en/docs/account-billing/account-settings/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "Agent Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 38,
+   "id": "updream",
+   "group": 3,
+   "title": "Updream",
+   "hint": "设置 → updream cli，需账号已开放。仅填官方 CLI 的 API Key。",
+   "url": "https://www.updream.cn/",
+   "endpoint": "Updream CLI · 使用官方默认服务地址",
+   "names": [
+    "UPDREAM_API_KEY"
+   ],
+   "tags": "生图 视频 音乐",
+   "docs": "https://www.bilibili.com/aka/cli/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 39,
+   "id": "workrally",
+   "group": 3,
+   "title": "腾讯 WorkRally",
+   "hint": "在「龙虾配置」申请 WorkRally API Key，供官方 CLI 读取。",
+   "url": "https://workrally.qq.com/open-api",
+   "endpoint": "WorkRally CLI · 使用官方默认地址",
+   "names": [
+    "WORKRALLY_API_KEY"
+   ],
+   "tags": "生图 视频 音效 音乐",
+   "docs": "https://github.com/Tencent/workrally/blob/main/SKILL.md",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 40,
+   "id": "oiioii",
+   "group": 3,
+   "title": "OiiOii",
+   "hint": "仅填 OiiOii CLI 的 API Key。使用浏览器授权的用户可跳过。",
+   "url": "https://www.oiioii.ai/zh/",
+   "endpoint": "https://api.oiioii.ai",
+   "names": [
+    "OIIOII_API_KEY"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://www.npmjs.com/package/@oiioii/cli",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 41,
+   "id": "seko",
+   "group": 3,
+   "title": "Seko · 商汤",
+   "hint": "仅限已有 Seko 专用 API Key 的账号。未获开通时留空，不填日日新密钥。",
+   "url": "https://seko.sensetime.com/explore",
+   "endpoint": "按已获授权的 Seko 创作工具配置",
+   "names": [
+    "SEKO_API_KEY"
+   ],
+   "tags": "视频",
+   "docs": "https://seko.sensetime.com/learn",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 42,
+   "id": "hifly",
+   "group": 3,
+   "title": "飞影数字人",
+   "hint": "从个人中心的「API 明细」获取 Token，仅填原值，不加 Bearer。",
+   "url": "https://hifly.cc/intro/api.html",
+   "endpoint": "https://api.hifly.cc",
+   "names": [
+    "HIFLY_API_TOKEN"
+   ],
+   "tags": "视频 合成",
+   "docs": "https://api.hifly.cc/hifly.html",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 43,
+   "id": "meituhub",
+   "group": 13,
+   "title": "美图 MeituHub",
+   "hint": "美图开放平台新版密钥。请填写同一应用的两项，调用时由 CLI 或程序签名。",
+   "url": "https://www.meituhub.com/zh-cn",
+   "endpoint": "https://openapi.meitu.com",
+   "names": [
+    "MEITU_OPENAPI_ACCESS_KEY",
+    "MEITU_OPENAPI_SECRET_KEY"
+   ],
+   "tags": "生图 视频 音效",
+   "docs": "https://www.meituhub.com/zh-cn/docs?id=48",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "AK",
+    "SK"
+   ],
+   "openai": false
+  },
+  {
+   "no": 44,
+   "id": "meitu",
+   "group": 13,
+   "title": "美图 AI · 云修等旧接口",
+   "hint": "仅限接口文档要求 api_key 和 api_secret 的已开通应用。新版 AK/SK 请填 MeituHub。",
+   "url": "https://ai.meitu.com/",
+   "endpoint": "https://openapi.mtlab.meitu.com",
+   "names": [
+    "MEITU_API_KEY",
+    "MEITU_API_SECRET"
+   ],
+   "tags": "修图",
+   "docs": "https://ai.meitu.com/doc/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "api_key",
+    "api_secret"
+   ],
+   "openai": false
+  },
+  {
+   "no": 45,
+   "id": "designkit",
+   "group": 15,
+   "title": "美图设计室 · DesignKit",
+   "hint": "在设计室的 OpenClaw 页面申请 AK。此工具只需一项，填完整原值。",
+   "url": "https://www.designkit.cn/openclaw",
+   "endpoint": "DesignKit Skills · 官方默认服务",
+   "names": [
+    "DESIGNKIT_OPENCLAW_AK"
+   ],
+   "tags": "生图 修图",
+   "docs": "https://github.com/meitu/designkit-skills",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key（AK）"
+   ],
+   "openai": false
+  },
+  {
+   "no": 46,
+   "id": "kaipai",
+   "group": 14,
+   "title": "开拍 · 视频精修",
+   "hint": "使用开拍开发者平台给同一应用签发的 AK 和 SK，供开拍工具读取。",
+   "url": "https://www.kaipai.com/developers",
+   "endpoint": "开拍商业 API · 按官方工具配置",
+   "names": [
+    "MT_AK",
+    "MT_SK"
+   ],
+   "tags": "视频剪辑 修图",
+   "docs": "https://github.com/meitu/kaipai-skill",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "AK",
+    "SK"
+   ],
+   "openai": false
+  },
+  {
+   "no": 47,
+   "id": "higgsfield",
+   "group": 3,
+   "title": "Higgsfield",
+   "hint": "取同一份 API 凭据的 ID 和 Secret。若格式为 ID:Secret，按冒号分开填写。",
+   "url": "https://console.higgsfield.ai/",
+   "endpoint": "https://api.higgsfield.ai",
+   "names": [
+    "HF_API_KEY_ID",
+    "HF_API_KEY_SECRET"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://docs.higgsfield.ai/docs/authentication",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "Key ID",
+    "Key Secret"
+   ],
+   "openai": false
+  },
+  {
+   "no": 48,
+   "id": "runway",
+   "group": 3,
+   "title": "Runway",
+   "hint": "在开发者平台选择项目，进入 API Keys 创建项目密钥。",
+   "url": "https://dev.runwayml.com/",
+   "endpoint": "https://api.dev.runwayml.com/v1",
+   "names": [
+    "RUNWAYML_API_SECRET"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://docs.dev.runwayml.com/guides/setup/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 49,
+   "id": "heygen",
+   "group": 3,
+   "title": "HeyGen",
+   "hint": "使用 HeyGen Platform 的 API Key，按视频任务授予所需权限。",
+   "url": "https://platform.heygen.com/api-keys",
+   "endpoint": "https://api.heygen.com/v3",
+   "names": [
+    "HEYGEN_API_KEY"
+   ],
+   "tags": "视频 合成",
+   "docs": "https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 50,
+   "id": "ltx",
+   "group": 3,
+   "title": "LTX · 视频生成 API",
+   "hint": "在 LTX Console 创建 API Key。LTX Studio 订阅与 API 单独计费。",
+   "url": "https://console.ltx.io/",
+   "endpoint": "https://api.ltx.io/v2",
+   "names": [
+    "LTX_API_KEY"
+   ],
+   "tags": "视频",
+   "docs": "https://docs.ltx.io/authentication/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 51,
+   "id": "iam-key",
+   "group": 4,
+   "title": "火山引擎 IAM · API Key",
+   "hint": "在控制台「API Key」下创建时只填这一格。下方两格留空。",
+   "url": "https://console.volcengine.com/iam/keymanage",
+   "endpoint": "https://ark.cn-beijing.volces.com/api/v3",
+   "names": [
+    "VOLCENGINE_API_KEY"
+   ],
+   "tags": "单独使用   ·   按授权调用方舟等服务",
+   "docs": "https://docs.volcengine.com/docs/iam/api-access-key-management?lang=zh",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 52,
+   "id": "iam",
+   "group": 4,
+   "title": "火山引擎 IAM · Access Key",
+   "hint": "仅在控制台选择「Access Key」时填写同一对 AK 和 SK。SK 不能单用。",
+   "url": "https://console.volcengine.com/iam/keymanage",
+   "endpoint": "按云产品和地域选择 SDK 服务地址",
+   "names": [
+    "VOLCENGINE_ACCESS_KEY",
+    "VOLCENGINE_SECRET_KEY"
+   ],
+   "tags": "签名密钥对   ·   两项必填或全部留空",
+   "docs": "https://docs.volcengine.com/docs/iam/api-access-key-management?lang=zh",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "Access Key ID",
+    "Secret Access Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 53,
+   "id": "ticnote",
+   "group": 6,
+   "title": "TicNote",
+   "hint": "个人中心 → TicNote Key。按账号权限开通，变量供适配程序读取。",
+   "url": "https://www.ticnote.cn/",
+   "endpoint": "TicNote API · 按官方工具配置",
+   "names": [
+    "TICNOTE_API_KEY"
+   ],
+   "tags": "录音 转写 笔记",
+   "docs": "https://www.ticnote.cn/zh/skill",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 54,
+   "id": "getnote",
+   "group": 6,
+   "title": "得到大脑 · Get笔记",
+   "hint": "在开放平台创建应用。请填写同一个应用的 API Key 和 Client ID。",
+   "url": "https://www.biji.com/openapi",
+   "endpoint": "https://openapi.biji.com/open/api/v1",
+   "names": [
+    "GETNOTE_API_KEY",
+    "GETNOTE_CLIENT_ID"
+   ],
+   "tags": "笔记 知识库",
+   "docs": "https://doc.biji.com/docs/WLUjwn3noiPMBWkFOPkcTqcnn6e/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key",
+    "Client ID"
+   ],
+   "openai": false
+  },
+  {
+   "no": 55,
+   "id": "looki",
+   "group": 6,
+   "title": "Looki · 开发者 API",
+   "hint": "仅限已获 API 权限的账号。按所属地区核对服务地址。插件登录见上方连接指南。",
+   "url": "https://web.looki.ai/api-keys",
+   "endpoint": "使用账号所属地区的官方 API 地址",
+   "names": [
+    "LOOKI_API_KEY"
+   ],
+   "tags": "记忆 记录",
+   "docs": "https://de.looki.ai/blogs/news/looki-for-codex",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 56,
+   "id": "hf",
+   "group": 1,
+   "title": "Hugging Face",
+   "hint": "按所需模型仓库或推理范围创建细粒度访问令牌。",
+   "url": "https://huggingface.co/settings/tokens",
+   "endpoint": "Hugging Face Hub / Inference",
+   "names": [
+    "HF_TOKEN"
+   ],
+   "tags": "访问令牌",
+   "docs": "https://huggingface.co/docs/hub/security-tokens",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 57,
+   "id": "replicate",
+   "group": 1,
+   "title": "Replicate",
+   "hint": "填 API Token 原值，不加 Bearer 或 Token 前缀。",
+   "url": "https://replicate.com/account/api-tokens",
+   "endpoint": "https://api.replicate.com/v1",
+   "names": [
+    "REPLICATE_API_TOKEN"
+   ],
+   "tags": "模型推理",
+   "docs": "https://replicate.com/docs/topics/security/api-tokens",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 58,
+   "id": "xai",
+   "group": 0,
+   "title": "xAI · Grok",
+   "hint": "使用 xAI 开发者 API Key。请勿填写 X 账号的访问令牌。",
+   "url": "https://console.x.ai/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "XAI_API_KEY"
+   ],
+   "tags": "对话",
+   "docs": "https://console.x.ai/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 59,
+   "id": "anysearch",
+   "group": 7,
+   "title": "AnySearch",
+   "hint": "填写 AnySearch 控制台签发的密钥。",
+   "url": "https://anysearch.com/console/api-keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "ANYSEARCH_API_KEY"
+   ],
+   "tags": "搜索",
+   "docs": "https://anysearch.com/console/api-keys",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 60,
+   "id": "jina",
+   "group": 7,
+   "title": "Jina AI",
+   "hint": "Reader、Search 和向量检索按服务权限使用。",
+   "url": "https://jina.ai/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "JINA_API_KEY"
+   ],
+   "tags": "搜索 网页读取 向量检索",
+   "docs": "https://jina.ai/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 61,
+   "id": "serpapi",
+   "group": 7,
+   "title": "SerpApi",
+   "hint": "请使用 SerpApi 账户的密钥，与 Serper 分开保存。",
+   "url": "https://serpapi.com/manage-api-key",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "SERPAPI_API_KEY"
+   ],
+   "tags": "搜索",
+   "docs": "https://serpapi.com/manage-api-key",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 62,
+   "id": "serper",
+   "group": 7,
+   "title": "Serper",
+   "hint": "使用 serper.dev 签发的密钥。",
+   "url": "https://serper.dev/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "SERPER_API_KEY"
+   ],
+   "tags": "搜索",
+   "docs": "https://serper.dev/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 63,
+   "id": "sgai",
+   "group": 7,
+   "title": "ScrapeGraphAI",
+   "hint": "按网站和目标字段提取网页数据。",
+   "url": "https://scrapegraphai.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "SGAI_API_KEY"
+   ],
+   "tags": "网页读取 数据提取",
+   "docs": "https://scrapegraphai.com/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 64,
+   "id": "redfox",
+   "group": 8,
+   "title": "红狐 · RedFox",
+   "hint": "填写红狐 Hub 签发的 API Key。",
+   "url": "https://redfox.hk/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "REDFOX_API_KEY"
+   ],
+   "tags": "社媒数据 选题",
+   "docs": "https://redfox.hk/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 65,
+   "id": "rnote",
+   "group": 8,
+   "title": "Rnote · 小红书",
+   "hint": "用于小红书笔记、博主和投放数据。",
+   "url": "https://rnote.dev/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "RNOTE_API_KEY"
+   ],
+   "tags": "社媒数据 达人分析",
+   "docs": "https://rnote.dev/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 66,
+   "id": "scrapecreators",
+   "group": 8,
+   "title": "ScrapeCreators",
+   "hint": "填写 ScrapeCreators 开发者密钥。",
+   "url": "https://scrapecreators.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "SCRAPECREATORS_API_KEY"
+   ],
+   "tags": "社媒数据 跨平台",
+   "docs": "https://scrapecreators.com/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 67,
+   "id": "redya",
+   "group": 8,
+   "title": "红鸦 · Redya",
+   "hint": "使用红鸦 Skills 的密钥。原有 REDYA_BASE_URL 配置保持不变。",
+   "url": "https://hy.ithinkai.cn/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "REDYA_API_KEY"
+   ],
+   "tags": "社媒数据 小红书",
+   "docs": "https://hy.ithinkai.cn/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 68,
+   "id": "siyuan",
+   "group": 6,
+   "title": "思源笔记",
+   "hint": "在思源设置的鉴权页获取 API Token。按工作空间分组，实例地址由客户端配置。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "SIYUAN_API_TOKEN"
+   ],
+   "tags": "笔记 知识库",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 69,
+   "id": "ima",
+   "group": 6,
+   "title": "腾讯 ima",
+   "hint": "填写同一应用的 API Key 和 Client ID。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "IMA_OPENAPI_APIKEY",
+    "IMA_OPENAPI_CLIENTID"
+   ],
+   "tags": "笔记 知识库",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key",
+    "Client ID"
+   ],
+   "openai": false
+  },
+  {
+   "no": 70,
+   "id": "lexiang",
+   "group": 6,
+   "title": "腾讯乐享",
+   "hint": "仅保存长期接口令牌。短期登录凭证不要填入。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "LEXIANG_TOKEN"
+   ],
+   "tags": "知识库",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 71,
+   "id": "jin10",
+   "group": 9,
+   "title": "金十数据",
+   "hint": "仅填写服务签发的单项 API Key。不同产品可分别新增一组。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "JIN10_API_KEY"
+   ],
+   "tags": "财经资讯 行情",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 72,
+   "id": "guosen",
+   "group": 9,
+   "title": "国信证券",
+   "hint": "仅填国信 API Key，勿填交易密码、资金账号或整段安装指令。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "GUOSEN_API_KEY"
+   ],
+   "tags": "证券 投研",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 73,
+   "id": "ths",
+   "group": 9,
+   "title": "同花顺",
+   "hint": "仅填对应产品的 API Key。可按产品分组，勿填交易密码或登录令牌。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "THS_API_KEY"
+   ],
+   "tags": "证券 投研",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 74,
+   "id": "yicai",
+   "group": 9,
+   "title": "第一财经｜新1线·知城",
+   "hint": "使用新一线知城的 MCP API Key，勿粘贴整段连接配置。",
+   "url": "https://www.datayicai.com/reports/mcp",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "YICAI_ZHICHENG_API_KEY"
+   ],
+   "tags": "城市数据 研究报告",
+   "docs": "https://www.datayicai.com/reports/mcp",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 75,
+   "id": "qcc",
+   "group": 9,
+   "title": "企查查",
+   "hint": "填写企查查 Agent API Key。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "QCC_AGENT_API_KEY"
+   ],
+   "tags": "企业数据 尽调",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 76,
+   "id": "wb-sales",
+   "group": 10,
+   "title": "WorkBuddy 销售宝典",
+   "hint": "只填销售宝典服务的长期密钥原值，不含 Bearer。变量由本助手定义。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "WORKBUDDY_SALES_API_KEY"
+   ],
+   "tags": "自有服务 销售",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 77,
+   "id": "wb-guide",
+   "group": 10,
+   "title": "WorkBuddy 实操手册",
+   "hint": "只填实操手册服务的长期密钥原值。与销售宝典分别保存。变量由本助手定义。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "WORKBUDDY_GUIDE_API_KEY"
+   ],
+   "tags": "自有服务 操作指南",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 78,
+   "id": "resend",
+   "group": 11,
+   "title": "Resend",
+   "hint": "使用 Resend 的 API Key。请勿填邮箱密码，通用 MAIL_API_KEY 单独管理。",
+   "url": "https://resend.com/api-keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "RESEND_API_KEY"
+   ],
+   "tags": "邮件 发送",
+   "docs": "https://resend.com/api-keys",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 79,
+   "id": "mail",
+   "group": 11,
+   "title": "邮件服务 · 通用",
+   "hint": "沿用已有 MAIL_API_KEY。若已将同一密钥存入 Resend，此处留空。",
+   "url": "",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "MAIL_API_KEY"
+   ],
+   "tags": "邮件",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 80,
+   "id": "qweather",
+   "group": 11,
+   "title": "和风天气",
+   "hint": "填写同一账号的密钥和 API Host。仅填主机名，如 abc.xyz.qweatherapi.com，不含协议和路径。",
+   "url": "https://console.qweather.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "QWEATHER_API_KEY",
+    "QWEATHER_API_HOST"
+   ],
+   "tags": "天气数据",
+   "docs": "https://console.qweather.com/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key",
+    "API Host"
+   ],
+   "openai": false
+  },
+  {
+   "no": 81,
+   "id": "elevenlabs",
+   "group": 12,
+   "title": "ElevenLabs",
+   "hint": "用于语音合成、配音及音效。请填开发者 API Key。",
+   "url": "https://elevenlabs.io/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "ELEVENLABS_API_KEY"
+   ],
+   "tags": "视频剪辑 配音 合成 音效",
+   "docs": "https://elevenlabs.io/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 82,
+   "id": "fal",
+   "group": 1,
+   "title": "fal.ai",
+   "hint": "保留 FAL_KEY 完整原值，包括其中的冒号。可用于图像与视频生成或处理。",
+   "url": "https://fal.ai/dashboard/keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "FAL_KEY"
+   ],
+   "tags": "视频剪辑 生图 视频",
+   "docs": "https://fal.ai/dashboard/keys",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 83,
+   "id": "bibigpt",
+   "group": 14,
+   "title": "BibiGPT",
+   "hint": "填写开放 API Token 原值，勿加 Bearer 前缀。",
+   "url": "https://bibigpt.co/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "BIBI_API_TOKEN"
+   ],
+   "tags": "音视频理解 转写 摘要",
+   "docs": "https://bibigpt.co/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 84,
+   "id": "pyannote",
+   "group": 12,
+   "title": "pyannoteAI",
+   "hint": "填写云端 pyannoteAI API Key。本地模型下载使用的 Hugging Face Token 请另存。",
+   "url": "https://www.pyannote.ai/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "PYANNOTE_API_KEY"
+   ],
+   "tags": "说话人分离 语音分析",
+   "docs": "https://www.pyannote.ai/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 85,
+   "id": "fish",
+   "group": 12,
+   "title": "Fish Audio",
+   "hint": "使用 Fish Audio 的 API Key。CLI 也可登录授权。",
+   "url": "https://docs.fish.audio/cli/authentication",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "FISH_API_KEY"
+   ],
+   "tags": "视频剪辑 合成 配音",
+   "docs": "https://docs.fish.audio/cli/authentication",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 86,
+   "id": "cartesia",
+   "group": 12,
+   "title": "Cartesia",
+   "hint": "用于实时语音及旁白合成。",
+   "url": "https://docs.cartesia.ai/integrations/pipecat",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "CARTESIA_API_KEY"
+   ],
+   "tags": "视频剪辑 合成 实时语音",
+   "docs": "https://docs.cartesia.ai/integrations/pipecat",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 87,
+   "id": "deepgram",
+   "group": 12,
+   "title": "Deepgram",
+   "hint": "用于视频字幕、语音识别和语音合成。",
+   "url": "https://developers.deepgram.com/guides/fundamentals/make-your-first-api-request",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "DEEPGRAM_API_KEY"
+   ],
+   "tags": "视频剪辑 转写 合成",
+   "docs": "https://developers.deepgram.com/guides/fundamentals/make-your-first-api-request",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 88,
+   "id": "luma",
+   "group": 3,
+   "title": "Luma · Dream Machine",
+   "hint": "使用开发者平台的密钥，网页订阅与 API 权限分开核对。",
+   "url": "https://docs.lumalabs.ai/docs/python-video-generation",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "LUMAAI_API_KEY"
+   ],
+   "tags": "视频 生图",
+   "docs": "https://docs.lumalabs.ai/docs/python-video-generation",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 89,
+   "id": "bfl",
+   "group": 13,
+   "title": "Black Forest Labs · FLUX",
+   "hint": "使用 BFL 开发者应用的密钥。",
+   "url": "https://docs.bfl.ai/flux_2/flux2_image_editing",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "BFL_API_KEY"
+   ],
+   "tags": "生图 修图",
+   "docs": "https://docs.bfl.ai/flux_2/flux2_image_editing",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 90,
+   "id": "shotstack",
+   "group": 14,
+   "title": "Shotstack",
+   "hint": "沙盒和正式环境分组保存。请勿混用两种环境。",
+   "url": "https://shotstack.io/docs/guide/getting-started/request-api-keys/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "SHOTSTACK_API_KEY"
+   ],
+   "tags": "视频剪辑 时间线 渲染",
+   "docs": "https://shotstack.io/docs/guide/getting-started/request-api-keys/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 91,
+   "id": "creatomate",
+   "group": 14,
+   "title": "Creatomate",
+   "hint": "按项目保存密钥，用于模板化视频生成与批量渲染。",
+   "url": "https://creatomate.com/docs/api/reference/introduction",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "CREATOMATE_API_KEY"
+   ],
+   "tags": "视频剪辑 模板 批量渲染",
+   "docs": "https://creatomate.com/docs/api/reference/introduction",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 92,
+   "id": "jimeng",
+   "group": 3,
+   "title": "即梦 AI · 火山视觉",
+   "hint": "调用火山视觉签名接口时，复用云平台凭据的 AK 和 SK。具体服务需单独开通。",
+   "url": "https://docs.volcengine.com/docs/JimengAI/QuickStart?lang=zh",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "VOLCENGINE_ACCESS_KEY",
+    "VOLCENGINE_SECRET_KEY"
+   ],
+   "tags": "生图 视频",
+   "docs": "https://docs.volcengine.com/docs/JimengAI/QuickStart?lang=zh",
+   "anth": "",
+   "alias": "iam",
+   "ref": "火山 AK/SK",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 93,
+   "id": "hailuo",
+   "group": 3,
+   "title": "海螺 AI · MiniMax",
+   "hint": "按量接口复用 MiniMax 开放平台密钥。网页订阅及编程套餐须另行核对。",
+   "url": "https://platform.minimaxi.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "MINIMAX_API_KEY"
+   ],
+   "tags": "视频",
+   "docs": "https://platform.minimaxi.com/",
+   "anth": "",
+   "alias": "minimax",
+   "ref": "MiniMax",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 94,
+   "id": "lingzao",
+   "group": 8,
+   "title": "灵造 AI",
+   "hint": "使用灵造开放平台密钥，用于创作者公开内容研究。",
+   "url": "https://ai-mix.chuhaibang.com/open-api/skill",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "LINGZAO_API_KEY"
+   ],
+   "tags": "社媒数据 选题",
+   "docs": "https://ai-mix.chuhaibang.com/open-api/skill",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 95,
+   "id": "openai",
+   "group": 0,
+   "title": "OpenAI · GPT",
+   "hint": "填写 OpenAI API 项目密钥。ChatGPT 订阅和 API 用量独立，请勿填登录凭证。",
+   "url": "https://platform.openai.com/api-keys",
+   "endpoint": "https://api.openai.com/v1",
+   "names": [
+    "OPENAI_API_KEY"
+   ],
+   "tags": "对话 生图 语音",
+   "docs": "https://developers.openai.com/api/docs/quickstart",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 96,
+   "id": "claude",
+   "group": 0,
+   "title": "Anthropic · Claude",
+   "hint": "填写 Claude Console 的 API Key。Claude Code 订阅登录请看 Coding Plan。",
+   "url": "https://platform.claude.com/settings/keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "tags": "对话 编程",
+   "docs": "https://platform.claude.com/docs/en/api/getting-started",
+   "anth": "https://api.anthropic.com",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 97,
+   "id": "gemini",
+   "group": 0,
+   "title": "Google · Gemini",
+   "hint": "使用 Google AI Studio 签发的 Gemini API Key。留意同名项目与 GOOGLE_API_KEY 配置优先级。",
+   "url": "https://aistudio.google.com/apikey",
+   "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "names": [
+    "GEMINI_API_KEY"
+   ],
+   "tags": "对话 生图 视频 语音",
+   "docs": "https://ai.google.dev/gemini-api/docs/api-key",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 98,
+   "id": "mistral",
+   "group": 0,
+   "title": "Mistral AI",
+   "hint": "使用 Mistral Studio 中对应工作区的 API Key。",
+   "url": "https://console.mistral.ai/",
+   "endpoint": "https://api.mistral.ai/v1",
+   "names": [
+    "MISTRAL_API_KEY"
+   ],
+   "tags": "对话 编程",
+   "docs": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 99,
+   "id": "openrouter",
+   "group": 1,
+   "title": "OpenRouter",
+   "hint": "按应用创建路由密钥。核对上游模型、数据策略与用量限制。",
+   "url": "https://openrouter.ai/settings/keys",
+   "endpoint": "https://openrouter.ai/api/v1",
+   "names": [
+    "OPENROUTER_API_KEY"
+   ],
+   "tags": "模型路由 对话",
+   "docs": "https://openrouter.ai/docs/api/reference/authentication",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 100,
+   "id": "groq",
+   "group": 1,
+   "title": "GroqCloud",
+   "hint": "GroqCloud 的开发者密钥，与 xAI 的 Grok 分开。",
+   "url": "https://console.groq.com/keys",
+   "endpoint": "https://api.groq.com/openai/v1",
+   "names": [
+    "GROQ_API_KEY"
+   ],
+   "tags": "推理 对话",
+   "docs": "https://console.groq.com/docs/quickstart",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": true
+  },
+  {
+   "no": 101,
+   "id": "vercel-ai",
+   "group": 1,
+   "title": "Vercel AI Gateway",
+   "hint": "使用 AI Gateway 的密钥，团队授权与部署令牌另行处理。",
+   "url": "https://vercel.com/ai-gateway",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "AI_GATEWAY_API_KEY"
+   ],
+   "tags": "模型路由 推理",
+   "docs": "https://vercel.com/docs/ai-gateway/getting-started",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 102,
+   "id": "stability",
+   "group": 13,
+   "title": "Stability AI",
+   "hint": "使用 Stability AI 开发者平台 API Key。",
+   "url": "https://platform.stability.ai/account/keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "STABILITY_API_KEY"
+   ],
+   "tags": "生图 修图",
+   "docs": "https://platform.stability.ai/docs/getting-started",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 103,
+   "id": "ideogram",
+   "group": 13,
+   "title": "Ideogram",
+   "hint": "填开发者 API Key。MCP 可使用工作区账号授权。",
+   "url": "https://ideogram.ai/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "IDEOGRAM_API_KEY"
+   ],
+   "tags": "生图 排版",
+   "docs": "https://developer.ideogram.ai/ideogram-api/authentication",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 104,
+   "id": "gpt-image",
+   "group": 13,
+   "title": "OpenAI · GPT Image",
+   "hint": "通过 OpenAI API 调用图像模型，共用已有项目密钥。",
+   "url": "https://platform.openai.com/api-keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "OPENAI_API_KEY"
+   ],
+   "tags": "生图 修图",
+   "docs": "https://developers.openai.com/api/docs/guides/image-generation",
+   "anth": "",
+   "alias": "openai",
+   "ref": "OpenAI",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 105,
+   "id": "gemini-image",
+   "group": 13,
+   "title": "Gemini 图片 · Nano Banana",
+   "hint": "通过 Gemini API 使用图像模型。请核对项目权限和地区。",
+   "url": "https://aistudio.google.com/apikey",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "GEMINI_API_KEY"
+   ],
+   "tags": "生图 修图",
+   "docs": "https://ai.google.dev/gemini-api/docs/image-generation",
+   "anth": "",
+   "alias": "gemini",
+   "ref": "Gemini",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 106,
+   "id": "veo",
+   "group": 3,
+   "title": "Google · Veo",
+   "hint": "通过 Gemini API 使用 Veo 时共用 AI Studio 密钥，按项目核对模型权限。",
+   "url": "https://aistudio.google.com/apikey",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "GEMINI_API_KEY"
+   ],
+   "tags": "视频",
+   "docs": "https://ai.google.dev/gemini-api/docs/video",
+   "anth": "",
+   "alias": "gemini",
+   "ref": "Gemini",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 107,
+   "id": "openai-audio",
+   "group": 12,
+   "title": "OpenAI · 音频",
+   "hint": "语音转文字和文字转语音共用 OpenAI 项目密钥。",
+   "url": "https://platform.openai.com/api-keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "OPENAI_API_KEY"
+   ],
+   "tags": "转写 合成",
+   "docs": "https://developers.openai.com/api/docs/guides/audio",
+   "anth": "",
+   "alias": "openai",
+   "ref": "OpenAI",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 108,
+   "id": "gemini-tts",
+   "group": 12,
+   "title": "Gemini · 语音合成",
+   "hint": "使用支持语音输出的 Gemini 模型，共用 AI Studio 密钥。",
+   "url": "https://aistudio.google.com/apikey",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "GEMINI_API_KEY"
+   ],
+   "tags": "合成 配音",
+   "docs": "https://ai.google.dev/gemini-api/docs/speech-generation",
+   "anth": "",
+   "alias": "gemini",
+   "ref": "Gemini",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 109,
+   "id": "assembly",
+   "group": 12,
+   "title": "AssemblyAI",
+   "hint": "使用对应项目的 API Key。先核对录音处理和数据区域设置。",
+   "url": "https://www.assemblyai.com/dashboard/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "ASSEMBLYAI_API_KEY"
+   ],
+   "tags": "转写 语音分析",
+   "docs": "https://www.assemblyai.com/docs/pre-recorded-audio/getting-started/transcribe-an-audio-file",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 110,
+   "id": "volc-vod",
+   "group": 14,
+   "title": "火山引擎 · 视频点播云剪辑",
+   "hint": "复用有点播权限的火山引擎 AK 和 SK。空间、剪辑权限及费用单独核对。",
+   "url": "https://console.volcengine.com/iam/keymanage",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "VOLCENGINE_ACCESS_KEY",
+    "VOLCENGINE_SECRET_KEY"
+   ],
+   "tags": "剪辑 渲染",
+   "docs": "https://docs.volcengine.com/docs/video-on-demand/vod-mcp-integration-guide?lang=en",
+   "anth": "",
+   "alias": "iam",
+   "ref": "火山 AK/SK",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 111,
+   "id": "figma",
+   "group": 15,
+   "title": "Figma",
+   "hint": "REST API 使用个人访问令牌。只授予所需范围，按到期时间更新。",
+   "url": "https://www.figma.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "FIGMA_ACCESS_TOKEN"
+   ],
+   "tags": "界面设计 设计稿",
+   "docs": "https://developers.figma.com/docs/rest-api/authentication/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "个人访问令牌"
+   ],
+   "openai": false
+  },
+  {
+   "no": 112,
+   "id": "removebg",
+   "group": 15,
+   "title": "remove.bg",
+   "hint": "用于商品图和设计素材去背景。使用 remove.bg 签发的 API Key。",
+   "url": "https://www.remove.bg/dashboard#api-key",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "REMOVE_BG_API_KEY"
+   ],
+   "tags": "抠图 去背景",
+   "docs": "https://www.remove.bg/api",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 113,
+   "id": "aliyun",
+   "group": 4,
+   "title": "阿里云 · RAM",
+   "hint": "只使用授权范围明确的 RAM 用户凭据。请勿填写主账号密钥、STS 或百炼 API Key。",
+   "url": "https://ram.console.aliyun.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "ALIBABA_CLOUD_ACCESS_KEY_ID",
+    "ALIBABA_CLOUD_ACCESS_KEY_SECRET"
+   ],
+   "tags": "云资源管理",
+   "docs": "https://help.aliyun.com/zh/ram/use-cases/best-practices-for-using-access-credentials-to-access-alibaba-cloud-openapi",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "AccessKey ID",
+    "AccessKey Secret"
+   ],
+   "openai": false
+  },
+  {
+   "no": 114,
+   "id": "tencentcloud",
+   "group": 4,
+   "title": "腾讯云 · CAM",
+   "hint": "使用同一子账号的 SecretId 和 SecretKey。与 TokenHub API Key 分开。",
+   "url": "https://console.cloud.tencent.com/cam/capi",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "TENCENTCLOUD_SECRET_ID",
+    "TENCENTCLOUD_SECRET_KEY"
+   ],
+   "tags": "云资源管理",
+   "docs": "https://cloud.tencent.com/document/sdk/python",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "SecretId",
+    "SecretKey"
+   ],
+   "openai": false
+  },
+  {
+   "no": 115,
+   "id": "notion",
+   "group": 6,
+   "title": "Notion",
+   "hint": "使用开发者集成的长期访问令牌，按需授权页面。MCP 可通过网页登录。",
+   "url": "https://www.notion.so/my-integrations",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "NOTION_API_KEY"
+   ],
+   "tags": "文档 知识库",
+   "docs": "https://developers.notion.com/guides/notion-api/quick-start",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 116,
+   "id": "feishu",
+   "group": 6,
+   "title": "飞书 · 开放平台",
+   "hint": "填写同一自建应用的 App ID 与 App Secret，不保存需要刷新的访问令牌。",
+   "url": "https://open.feishu.cn/app",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "FEISHU_APP_ID",
+    "FEISHU_APP_SECRET"
+   ],
+   "tags": "文档 多维表格 协作",
+   "docs": "https://open.feishu.cn/document/server-docs/api-call-guide/calling-process/get-access-token?lang=zh-CN",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "App ID",
+    "App Secret"
+   ],
+   "openai": false
+  },
+  {
+   "no": 117,
+   "id": "tavily",
+   "group": 7,
+   "title": "Tavily",
+   "hint": "使用 Tavily 开发者密钥进行网页搜索、提取和研究。",
+   "url": "https://app.tavily.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "TAVILY_API_KEY"
+   ],
+   "tags": "搜索 网页读取",
+   "docs": "https://docs.tavily.com/documentation/quickstart",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 118,
+   "id": "exa",
+   "group": 7,
+   "title": "Exa",
+   "hint": "填 Exa API 密钥，供语义搜索和网页内容提取使用。",
+   "url": "https://dashboard.exa.ai/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "EXA_API_KEY"
+   ],
+   "tags": "搜索 语义检索",
+   "docs": "https://docs.exa.ai/reference/getting-started",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 119,
+   "id": "firecrawl",
+   "group": 7,
+   "title": "Firecrawl",
+   "hint": "使用 Firecrawl 的 API Key，批量采集前核对可用额度。",
+   "url": "https://www.firecrawl.dev/app/api-keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "FIRECRAWL_API_KEY"
+   ],
+   "tags": "网页读取 数据提取",
+   "docs": "https://docs.firecrawl.dev/introduction",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 120,
+   "id": "brave",
+   "group": 7,
+   "title": "Brave Search",
+   "hint": "使用 Brave Search API 订阅的密钥。",
+   "url": "https://api-dashboard.search.brave.com/",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "BRAVE_API_KEY"
+   ],
+   "tags": "搜索",
+   "docs": "https://api-dashboard.search.brave.com/app/documentation/web-search/get-started",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 121,
+   "id": "perplexity",
+   "group": 7,
+   "title": "Perplexity",
+   "hint": "使用开发者 API 密钥，网页会员账号单独登录。",
+   "url": "https://www.perplexity.ai/account/api/keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "PERPLEXITY_API_KEY"
+   ],
+   "tags": "搜索 联网问答",
+   "docs": "https://docs.perplexity.ai/docs/agent-api/quickstart",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 122,
+   "id": "apify",
+   "group": 8,
+   "title": "Apify",
+   "hint": "使用个人或限定权限的 API Token。按任务核对所选 Actor 的数据权限。",
+   "url": "https://console.apify.com/settings/integrations",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "APIFY_TOKEN"
+   ],
+   "tags": "社媒数据 网页采集",
+   "docs": "https://docs.apify.com/platform/integrations/api",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 123,
+   "id": "youtube",
+   "group": 8,
+   "title": "YouTube Data API",
+   "hint": "填写启用了 YouTube Data API 的项目密钥。私有数据和写入需另行 OAuth 授权。",
+   "url": "https://console.cloud.google.com/apis/credentials",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "YOUTUBE_API_KEY"
+   ],
+   "tags": "公开视频 频道数据",
+   "docs": "https://developers.google.com/youtube/registering_an_application",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 124,
+   "id": "tushare",
+   "group": 9,
+   "title": "Tushare Pro",
+   "hint": "使用 Tushare Pro 账号的接口令牌，按积分和权限调用。",
+   "url": "https://tushare.pro/user/token",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "TUSHARE_TOKEN"
+   ],
+   "tags": "证券 行情",
+   "docs": "https://tushare.pro/document/1?doc_id=39",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Token"
+   ],
+   "openai": false
+  },
+  {
+   "no": 125,
+   "id": "alphavantage",
+   "group": 9,
+   "title": "Alpha Vantage",
+   "hint": "使用 Alpha Vantage 开发者密钥。不同数据源可能需要单独权限。",
+   "url": "https://www.alphavantage.co/support/#api-key",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "ALPHAVANTAGE_API_KEY"
+   ],
+   "tags": "证券 行情",
+   "docs": "https://www.alphavantage.co/documentation/",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 126,
+   "id": "sendgrid",
+   "group": 11,
+   "title": "Twilio SendGrid",
+   "hint": "仅授予必需的邮件接口权限。保存不会发送测试邮件。",
+   "url": "https://app.sendgrid.com/settings/api_keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "SENDGRID_API_KEY"
+   ],
+   "tags": "邮件 发送",
+   "docs": "https://www.twilio.com/docs/sendgrid/ui/account-and-settings/api-keys",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 127,
+   "id": "openweather",
+   "group": 11,
+   "title": "OpenWeather",
+   "hint": "使用 OpenWeather 的 API Key。与和风天气的专属地址分开。",
+   "url": "https://home.openweathermap.org/api_keys",
+   "endpoint": "原始变量 · 由调用程序配置接口",
+   "names": [
+    "OPENWEATHER_API_KEY"
+   ],
+   "tags": "天气数据",
+   "docs": "https://openweathermap.org/appid",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key"
+   ],
+   "openai": false
+  },
+  {
+   "no": 128,
+   "id": "token",
+   "group": 5,
+   "title": "自定义 API Key / Token",
+   "hint": "填写名称和密钥，保存后下方会出现新的空白行。若程序指定了变量名，例如 VIDEO_API_KEY，请在右侧填写。",
+   "url": "",
+   "endpoint": "由调用程序指定可信地址",
+   "names": [
+    "CLOUDKEY_TOKEN"
+   ],
+   "tags": "长期凭据",
+   "docs": "",
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "fields": [
+    "API Key / Token"
+   ],
+   "openai": false
+  }
+ ],
+ "legacy": [
+  "ARK_AGENT_API_KEY",
+  "ARK_API_KEY",
+  "BAILIAN_CODING_API_KEY",
+  "BAILIAN_PLAN_API_KEY",
+  "BAILIAN_TEAM_API_KEY",
+  "DASHSCOPE_API_KEY",
+  "DEEPSEEK_API_KEY",
+  "DOUBAO_SPEECH_API_KEY",
+  "FLOVA_API_KEY",
+  "GETNOTE_API_KEY",
+  "GLM_CODING_API_KEY",
+  "GLM_TEAM_API_KEY",
+  "HEYGEN_API_KEY",
+  "KIMI_CODE_API_KEY",
+  "LOOKI_API_KEY",
+  "LTX_API_KEY",
+  "MEITU_API_KEY",
+  "MIMO_API_KEY",
+  "MIMO_PLAN_API_KEY",
+  "MIMO_TEAM_API_KEY",
+  "MINIMAX_API_KEY",
+  "MINIMAX_PLAN_API_KEY",
+  "MOONSHOT_API_KEY",
+  "OIIOII_API_KEY",
+  "QIANFAN_API_KEY",
+  "QIANFAN_TOKEN_PLAN_PERSONAL_API_KEY",
+  "SEKO_API_KEY",
+  "SILICONFLOW_API_KEY",
+  "STEP_API_KEY",
+  "STEP_PLAN_API_KEY",
+  "TICNOTE_API_KEY",
+  "TOKENHUB_API_KEY",
+  "TOKENHUB_CODING_API_KEY",
+  "TOKENHUB_PLAN_API_KEY",
+  "UPDREAM_API_KEY",
+  "VIDU_API_KEY",
+  "VOLCENGINE_API_KEY",
+  "WORKRALLY_API_KEY",
+  "XFYUN_API_KEY",
+  "ZHIPUAI_API_KEY"
+ ]
+}

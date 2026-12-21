@@ -1,0 +1,55 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="作者信息 · 本机 API 密钥助手" Width="700" SizeToContent="Height" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+ ResizeMode="NoResize" FontSize="14" UseLayoutRounding="True" FontFamily="Microsoft YaHei UI" Foreground="#173754" Background="#F2F5F9">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="14,7"/><Setter Property="Background" Value="White"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Card" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="8" BorderBrush="Transparent" BorderThickness="1">
+       <ContentPresenter VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="#3488BD"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="#148579"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Card" Property="Opacity" Value="0.8"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Background="#F2F5F9">
+  <Border Background="#102A47" DockPanel.Dock="Top" Padding="26,17">
+   <DockPanel>
+    <Button Content="返回助手" DockPanel.Dock="Right" IsCancel="True" VerticalAlignment="Center" Background="#294865" Foreground="White"/>
+    <StackPanel>
+     <TextBlock Text="本机 API 密钥助手    /    作者" FontSize="13" Foreground="#8CE4D6"/>
+     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+      <TextBlock Text="飞云零狼" FontSize="25" FontWeight="Bold" Foreground="White"/>
+      <TextBlock Text="FlWolf" FontSize="16" Foreground="#B9D4E9" Margin="12,4,0,0" VerticalAlignment="Center"/>
+     </StackPanel>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid Margin="24,19,24,21">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="258"/></Grid.ColumnDefinitions>
+    <StackPanel Margin="0,0,22,0">
+     <TextBlock Text="我的网站" FontSize="16" FontWeight="Bold"/>
+     <StackPanel Name="Sites"/>
+     <TextBlock Foreground="#50677E" Text="点击网站，在默认浏览器中打开。" FontSize="12" Margin="0,13,0,0"/>
+    </StackPanel>
+    <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="8,12">
+     <StackPanel HorizontalAlignment="Center">
+      <TextBlock Text="微信扫码联系我" FontSize="16" HorizontalAlignment="Center" FontWeight="Bold" Foreground="#106857"/>
+      <Image Name="WeChat" Width="215" Height="215" Stretch="Uniform" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="飞云零狼的微信二维码"/>
+      <Button Name="SaveQr" Content="保存二维码" HorizontalAlignment="Center" Background="#E1F6F0" Foreground="#086151" FontSize="13" Padding="16,5"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+  </ScrollViewer>
+ </DockPanel>
+</Window>

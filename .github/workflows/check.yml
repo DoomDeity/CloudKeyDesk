@@ -1,0 +1,51 @@
+name: Cross-platform checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build and round-trip 118 synthetic groups
+        shell: pwsh
+        run: |
+          & "$PWD/windows/build.ps1"
+          Set-Location $env:GITHUB_WORKSPACE
+          & "$PWD/tests/interop.ps1"
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+            label: Apple-Silicon
+          - runner: macos-15-intel
+            arch: x64
+            label: Intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build from pinned Electron and verify native app
+        env:
+          ARCH: ${{ matrix.arch }}
+          CHIP: ${{ matrix.label }}
+        run: |
+          set -eu
+          mkdir runtime
+          archive=electron-v45.8.2-darwin-$ARCH.zip
+          curl --fail --location --retry 2 --max-time 150 "https://github.com/electron/electron/releases/download/v45.8.2/$archive" -o "runtime/$archive"
+          python3 macos/build/pack.py runtime dist "$ARCH"
+          ditto -x -k "dist/CloudKeyDesk-2.6.2-macOS-$CHIP.zip" checked
+          plutil -lint checked/CloudKeyDesk.app/Contents/Info.plist
+          python3 tests/mac_smoke.py checked/CloudKeyDesk.app

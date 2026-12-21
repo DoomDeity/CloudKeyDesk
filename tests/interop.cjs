@@ -1,0 +1,27 @@
+const c=require(process.argv[2]+'/core.js'),fs=require('fs'),assert=require('node:assert/strict')
+const l=require(process.argv[2]+'/local.js')
+async function run(){
+ const pass='Sample-中文-2026-雪',buf=fs.readFileSync('win.ckbackup'),all=await c.unseal(buf,pass)
+ assert.equal(c.rows(all).length,118)
+ assert.equal(all.get('DEEPSEEK_API_KEY@备用').length,250)
+ assert.equal(c.rows(all).find(t=>t.id==='token').variable,'EXAMPLE_API_KEY')
+ assert.equal(c.merge(all,all).counts.skip,118)
+ const backup=await c.seal(all,pass)
+ fs.writeFileSync('mac.ckbackup',backup)
+ await assert.rejects(()=>c.unseal(buf,'wrongPassword123'))
+ buf[71]^=1;await assert.rejects(()=>c.unseal(buf,pass))
+ assert.throws(()=>l.plan(all,['deepseek','deepseek@备用'],'native'))
+ assert.equal(l.plan(all,['openai'],'native').env.OPENAI_API_KEY,'TestKey_OPENAI_API_KEY')
+ assert.equal(l.plan(all,['deepseek'],'openai').env.OPENAI_BASE_URL,'https://api.deepseek.com')
+ assert.equal(l.plan(all,['claude'],'anthropic').env.ANTHROPIC_API_KEY,'TestKey_ANTHROPIC_API_KEY')
+ const input={IMA_OPENAPI_APIKEY:'SampleDifferent',IMA_OPENAPI_CLIENTID:all.get('IMA_OPENAPI_CLIENTID'),MT_AK:'SampleOld',ARK_API_KEY:all.get('ARK_API_KEY')}
+ const result=l.scan(require('path').resolve('dummy'),input,all).found
+ assert.equal(result.filter(x=>!x.reason).length,1)
+ assert.equal(result.find(x=>!x.reason).profile,'本机1')
+ assert.equal(result.find(x=>x.id==='kaipai').reason,'缺少配套字段')
+ const upd=c.update(all,[result.find(x=>!x.reason)])
+ assert.equal(c.rows(upd).length,119)
+ assert.equal(c.select(upd,['ima@本机1']).values.size,2)
+ console.log('mac JS verified Windows backup, 118 groups, duplicates, partials, import, modes, wrong password and damage checks OK')
+}
+run().catch(e=>{console.error(e.name,e.stack.split('\n')[1]);process.exitCode=1})
