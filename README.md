@@ -29,6 +29,12 @@
 | 本地加密和程序启动 | [Shared.cs](windows/Shared.cs) | [local.js](macos/app/local.js) · [main.js](macos/app/main.js) |
 | 跨平台备份 | [Transfer.cs](windows/Transfer.cs) | [core.js](macos/app/core.js) |
 
+## 2.6.2 验证结果
+
+[Windows、Apple 芯片和 Intel 自动测试](https://github.com/DoomDeity/CloudKeyDesk/actions/runs/50853527923)均通过。Windows 验证了 118 组模拟凭据在两种实现之间往返后 134 个字段一致。两种 macOS 15 运行器分别验证了打包后的命令行启动，并用隔离配置测试界面、系统加密存储、导出、删除和恢复。
+
+自动测试使用模拟数据及测试用文件选择与确认对话框，未覆盖从浏览器下载后的 Gatekeeper 提示、个人钥匙串首次授权或任意第三方客户端的使用行为。Mac 版暂时保留测试版标记。
+
 ## 构建和验证
 
 Windows 使用 .NET Framework 4.8 和 WPF。在 Windows PowerShell 中从仓库根目录运行 `.\windows\build.ps1`，生成 `windows\CloudKeyDesk.exe` 和 `windows\ckrun.exe`。安装 Node.js 24 后运行 `.\tests\interop.ps1` 可用模拟数据验证 Windows 导出、Mac 读写、Windows 回读的完整流程。测试不读取现有密钥库。

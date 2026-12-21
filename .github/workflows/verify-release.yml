@@ -1,0 +1,54 @@
+name: Verify 2.6.2 release downloads
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            chip: Apple-Silicon
+            sha: b0307f6f1f9c0fcb50aa491cdf02fa9860a594d835e66c6001874794f167e5ce
+          - runner: macos-15-intel
+            chip: Intel
+            sha: dd17d70e02d103c9e5e314bfe033472ea78179222ecfc0659b7f14370f74d2ab
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: b30fdf8b77257dac7631d56f8aafc1ed005985d8
+      - name: Verify public download and run with synthetic credentials
+        env:
+          CHIP: ${{ matrix.chip }}
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          set -eu
+          file=CloudKeyDesk-2.6.2-macOS-$CHIP.zip
+          curl --fail --location --retry 2 --max-time 180 "https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.2-macOS-beta/$file" -o "$file"
+          echo "$EXPECTED  $file" | shasum -a 256 --check -
+          ditto -x -k "$file" checked
+          plutil -lint checked/CloudKeyDesk.app/Contents/Info.plist
+          python3 tests/mac_smoke.py checked/CloudKeyDesk.app
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - name: Verify the public Windows executable and embedded catalog
+        shell: pwsh
+        run: |
+          $exe = Join-Path $env:RUNNER_TEMP 'CloudKeyDesk.exe'
+          Invoke-WebRequest -Uri 'https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.2/CloudKeyDesk-2.6.2-Windows.exe' -OutFile $exe
+          if ((Get-FileHash -LiteralPath $exe).Hash -ne '1bdfbc3d943864c9d348545b01a46ef845aae7daa2bd18cbc07175389b5bb05f') {throw 'Checksum mismatch'}
+          $assembly = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe))
+          $stream = $assembly.GetManifestResourceStream('ckrun.exe')
+          $cli = Join-Path $env:RUNNER_TEMP 'ckrun.exe'
+          $dest = [IO.File]::Create($cli)
+          try { $stream.CopyTo($dest) } finally { $dest.Dispose(); $stream.Dispose() }
+          $catalog = @(& $cli --list)
+          if ($LASTEXITCODE -ne 0 -or $catalog.Count -ne 128) {throw 'Catalog check failed'}
+          'Windows release checksum OK. Verified 128 entries.'
