@@ -27,7 +27,7 @@ internal partial class Desk {
             if(match!=null){match.Source+="、"+item.Source;continue;}
             var row=new LocalRow{Site=s,Source=item.Source,Values=values,Reason=""};found.Add(row);
             if(values.Any(string.IsNullOrWhiteSpace)){row.Reason="同组字段不全";continue;}
-            if(values.Any(x=>!Vault.Valid(x)||s.Mismatch(x)||x.StartsWith("$")||x.StartsWith("%"))||(s.Id=="qweather"&&!Site.ValidHost(values[1]))){
+            if(values.Where((x,i)=>!Vault.Valid(x,s.Vars[i])||s.Mismatch(x)||x.StartsWith("$")||x.StartsWith("%")).Any()||(s.Id=="qweather"&&!Site.ValidHost(values[1]))){
                 row.Reason="请核对格式或套餐";continue;
             }
             var sensitive=values.Where((v,i)=>s.Vars[i]!="QWEATHER_API_HOST"&&!Vault.Identifier(s.Vars[i])).ToArray();
@@ -57,7 +57,7 @@ internal partial class Desk {
             var s=row.Site;
             for(int i=0;i<s.Vars.Length;i++){
                 var k=s.Vars[i];var v=row.Values[i];
-                if(original.ContainsKey(k)||(fields.ContainsKey(k)&&Has(k))||!Vault.Valid(v)||s.Mismatch(v))return 0;
+                if(original.ContainsKey(k)||(fields.ContainsKey(k)&&Has(k))||!Vault.Valid(v,k)||s.Mismatch(v))return 0;
                 if(k.Split('@')[0]!="QWEATHER_API_HOST"&&!Vault.Identifier(k)&&!used.Add(v))return 0;
                 original.Add(k,v);
                 if(s.Id=="token")original.Add(s.MetaKey,s.DisplayName+"|"+s.Variable);

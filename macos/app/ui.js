@@ -4,7 +4,7 @@ const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const btn=(a,t,c='',id='',disabled=false)=>'<button data-action="'+a+'" data-id="'+e(id)+'" class="'+c+'" '+(disabled?'disabled':'')+'>'+e(t)+'</button>'
 const field=(label,id,secret=true,placeholder='')=>'<label>'+e(label)+'<input autocomplete="off" autocorrect="off" spellcheck="false" id="'+id+'" placeholder="'+e(placeholder)+'" type="'+(secret?'password':'text')+'"></label>'
 const icons=['M4 5h16v14H4zM8 9h8M8 13h5','M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5','M7 6l-5 6 5 6m10-12 5 6-5 6M14 4l-4 16','M3 5h14v14H3zM17 10l5-3v10l-5-3','M6 18a4 4 0 0 1-1-8 7 7 0 0 1 14 0 4 4 0 0 1-1 8H6','M12 4v16M4 12h16','M4 4h16v16H4zM8 4v16m3-11h6m-6 4h5','M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0zm-1 5 6 6','M3 5h18v12H9l-5 4v-4H3zM8 10h8','M3 19h18M6 16v-4m6 4V7m6 9V4','M3 7h18v13H3zM8 7V4h8v3M3 12h18','M3 5h18v14H3zM3 6l9 7 9-7','M4 10v4m4-9v14m4-17v20m4-15v10m4-7v4','M3 4h18v16H3zM4 18l7-8 4 4 2-2 4 4M16 8h1','M9 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 9l12 10M9 16 21 5','M3 21l3-8L17 2l5 5-11 11zM6 13l5 5','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M4 12l5 5 11-11','M4 4h16v16H4zM8 12h8']
-function icon(i){return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'}
+function icon(i){if(i===16)return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2M2 6v4M22 6v4"/></svg>';return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i===19?16:i]+'"/></svg>'}
 let C,byId,groups=[],filter=0,manage=false,shown=[],locked=true,timer,scanned=[],busy=false
 const selected=new Set(),draft=new Map(),editing=new Set(),added=new Map()
 async function call(cmd,p){const res=await window.desk.call(cmd,p);if(res.error)throw Error(res.error);return res.data}
@@ -46,7 +46,7 @@ function nav(list){
   if(!n&&id!==-1&&id!==filter)return ''
   return '<button data-action="filter" data-id="'+id+'" class="'+(filter===id?'active':'')+'">'+icon(i)+e(title)+'<b>'+n+'</b></button>'
  }
- $('#nav').innerHTML=group(-1,'全部',16)+(manage?'':group(-2,'已保存',17)+group(-3,'待保存',18))+'<hr>'+C.order.map(id=>group(id,C.groups[id],id)).join('')
+ $('#nav').innerHTML=group(-1,'全部',19)+(manage?'':group(-2,'已保存',17)+group(-3,'待保存',18))+'<hr>'+C.order.map(id=>group(id,C.groups[id],id)).join('')
 }
 const title=r=>r.title+' · '+(r.profile||'默认')
 function card(r){
@@ -68,7 +68,7 @@ function card(r){
    right+='<div class="fields">'+s.fields.map((l,i)=>input(l,i,'password','',custom&&change?'留空保留原值':'')).join('')+'</div>'
   }
  }
- return '<article class="card '+(d?'pending':r.saved?'stored':'')+'" data-row="'+e(key)+'"><div><div class="brandrow"><span class="num">'+String(s.no).padStart(2,'0')+'</span><h3>'+e(r.title)+'</h3><span class="badge">'+status+'</span></div><div class="tags">'+e(s.tags.split(/ +/).join('  /  '))+'</div><p>'+e(s.hint)+'</p><div class="links">'+(s.url?btn('url','平台入口 ↗','',s.url):'')+(s.docs&&s.docs!==s.url?btn('url','使用说明 ↗','',s.docs):'')+(link?btn('guide',link[0]==='开发文档'?'文档 MCP':C.cats.indexOf(link[0])<15?'MCP 方式':'连接方式','guide',s.id):'')+'</div></div><div class="data">'+right+'</div></article>'
+ return '<article class="card '+(d?'pending':r.saved?'stored':'')+'" data-row="'+e(key)+'"><div><div class="brandrow"><span class="num">'+String(s.no).padStart(2,'0')+'</span><h3>'+e(r.title)+'</h3><span class="badge">'+status+'</span></div><div class="tags">'+e(s.tags.split(/ +/).join('  /  '))+'</div><p>'+e(s.hint)+'</p><div class="links">'+(s.url?btn('url','平台入口 ↗','',s.url):'')+(s.docs&&s.docs!==s.url?btn('url','使用说明 ↗','',s.docs):'')+(link?btn('guide',link[0]==='开发文档'?'文档 MCP':C.cats.indexOf(link[0])<C.cats.indexOf('编程工具登录')?'MCP 方式':'连接方式','guide',s.id):'')+'</div></div><div class="data">'+right+'</div></article>'
 }
 function controls(){
  window.desk.dirty(!!draft.size)
@@ -81,13 +81,13 @@ function controls(){
 }
 function render(top=false){
  if(locked)return
- const list=all(),term=$('#query').value.trim().toLowerCase()
+ const list=all(),term=$('#query').value.trim().replaceAll('禅镜','蝉镜').toLowerCase()
  if(!list.some(r=>match(r,filter)))filter=-1
  shown=list.filter(r=>match(r,filter)&&[r.title,r.profile,r.id,byId[r.id].title,byId[r.id].tags,...(r.vars||byId[r.id].names)].join(' ').toLowerCase().includes(term))
  nav(list)
  $('#edit').classList.toggle('active',!manage);$('#manage').classList.toggle('active',manage)
  const heading=term?'搜索全部平台':filter===-1?'全部':filter===-2?'已保存':filter===-3?'待保存':C.groups[filter]
- $('#head').innerHTML='<div class="split"><h1>'+e(heading)+'<span>'+shown.length+' 项</span></h1><div class="line">'+btn('guide',filter===2?'编程工具登录与 MCP':'MCP 与连接指南','soft',filter===2?'#coding':'')+(manage?'':btn('scan','从本机收录…','green'))+'</div></div>'+(manage?'<div class="toolbar" id="bar"></div>':'<p>'+(filter===2?'按套餐填写专属密钥。账号登录请查看右侧指南。':filter===1?'魔搭和 Hugging Face 使用访问令牌。请选择对应平台的凭据。':'输入自动隐藏。留空整组会保留原值，可跨分类一起保存。')+'</p>')
+ $('#head').innerHTML='<div class="split"><h1>'+e(heading)+'<span>'+shown.length+' 项</span></h1><div class="line">'+btn('guide',filter===2?'编程工具登录与 MCP':'MCP 与连接指南','soft',filter===2?'#coding':filter===16?'#avatar':'')+(manage?'':btn('scan','从本机收录…','green'))+'</div></div>'+(manage?'<div class="toolbar" id="bar"></div>':'<p>'+(filter===2?'按套餐填写专属密钥。账号登录请查看右侧指南。':filter===1?'魔搭和 Hugging Face 使用访问令牌。请选择对应平台的凭据。':'输入自动隐藏。留空整组会保留原值，可跨分类一起保存。')+'</p>')
  $('#rows').innerHTML=shown.map(card).join('')||'<div class="empty">'+(manage&&!groups.length?'还没有已保存的密钥。':'当前没有匹配的项目。')+'</div>'
  for(const inp of document.querySelectorAll('input[data-key][type=password]'))inp.value=draft.get(inp.dataset.key)?.values[inp.dataset.kind]||''
  if(top)$('#rows').scrollTop=0
@@ -114,14 +114,15 @@ function guide(id){
  const match=C.guides.find(r=>id&&r[1]===id)
  sheet('MCP 与连接指南','<div class="toolbar"><select id="category" aria-label="用途">'+['全部分类',...C.cats].map(g=>'<option>'+e(g)+'</option>').join('')+'</select><input id="term" type="search" placeholder="搜索平台" aria-label="搜索连接"><label class="line"><input id="both" type="checkbox">仅双入口</label>'+btn('clearGuide','重置')+'</div><div id="links"></div>')
  if(match)$('#term').value=match[2]
+ if(id==='#avatar')$('#category').value='数字人'
  if(id==='#coding')$('#category').value='编程工具登录'
  for(const x of ['category','term','both'])$('#'+x).oninput=drawGuide
  drawGuide()
 }
 function drawGuide(){
- const q=$('#term').value.toLowerCase().trim(),c=$('#category').value
- const entries=C.guides.filter(([g,id,t])=> (c==='全部分类'||g===c)&&(!$('#both').checked||(id&&C.cats.indexOf(g)<15))&&(t+' '+id+' '+(byId[id]?.title||'')).toLowerCase().includes(q))
- $('#links').innerHTML='<p>共 '+entries.length+' 项。打开说明不会自动授权或安装。</p>'+entries.map(([g,id,t,a,h,u])=>'<div class="tile split"><div><h3>'+e(t)+'</h3><small>'+e(g+' · '+a)+'</small><p>'+e(h)+'</p></div><div class="data">'+btn('url',C.cats.indexOf(g)<15?'MCP 说明 ↗':'使用说明 ↗','soft',u)+(id?btn('jump','配 API →','green',id):'')+'</div></div>').join('')
+ const q=$('#term').value.replaceAll('禅镜','蝉镜').toLowerCase().trim(),c=$('#category').value
+ const entries=C.guides.filter(([g,id,t])=> (c==='全部分类'||g===c)&&(!$('#both').checked||(id&&C.cats.indexOf(g)<C.cats.indexOf('编程工具登录')))&&(t+' '+id+' '+(byId[id]?.title||'')).toLowerCase().includes(q))
+ $('#links').innerHTML='<p>共 '+entries.length+' 项。打开说明不会自动授权或安装。</p>'+entries.map(([g,id,t,a,h,u])=>'<div class="tile split"><div><h3>'+e(t)+'</h3><small>'+e(g+' · '+a)+'</small><p>'+e(h)+'</p></div><div class="data">'+btn('url',C.cats.indexOf(g)<C.cats.indexOf('编程工具登录')?'MCP 说明 ↗':'使用说明 ↗','soft',u)+(id?btn('jump','配 API →','green',id):'')+'</div></div>').join('')
 }
 function password(exporting,ids=[]){
  checkClean()

@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Build and round-trip 118 synthetic groups
+      - name: Build and round-trip 120 synthetic groups
         shell: pwsh
         run: |
           & "$PWD/windows/build.ps1"
@@ -51,6 +51,6 @@ jobs:
           archive=electron-v45.8.2-darwin-$ARCH.zip
           curl --fail --location --retry 2 --max-time 150 "https://github.com/electron/electron/releases/download/v45.8.2/$archive" -o "runtime/$archive"
           python3 macos/build/pack.py runtime dist "$ARCH"
-          ditto -x -k "dist/CloudKeyDesk-2.6.2-macOS-$CHIP.zip" checked
+          ditto -x -k "dist/CloudKeyDesk-2.6.3-macOS-$CHIP.zip" checked
           plutil -lint checked/CloudKeyDesk.app/Contents/Info.plist
           python3 tests/mac_smoke.py checked/CloudKeyDesk.app

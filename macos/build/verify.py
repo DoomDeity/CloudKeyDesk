@@ -4,7 +4,7 @@ out,qa=map(Path,sys.argv[1:])
 qa.mkdir(exist_ok=True)
 a={}
 for arch in ('Apple-Silicon','Intel'):
- name='CloudKeyDesk-2.6.2-macOS-'+arch+'.zip'
+ name='CloudKeyDesk-2.6.3-macOS-'+arch+'.zip'
  z=zipfile.ZipFile(out/name)
  prefix='CloudKeyDesk.app/Contents/'
  r=prefix+'Resources/app/'
@@ -26,7 +26,7 @@ for arch in ('Apple-Silicon','Intel'):
     start,length=struct.unpack_from('<II',b,offset+8);assert start+length<=len(b);hasSig=True
    offset+=sz
   if arch=='Apple-Silicon':assert hasSig
- assert len(json.loads((d/'catalog.json').read_bytes())['sites'])==128
+ assert len(json.loads((d/'catalog.json').read_bytes())['sites'])==130
  assert (d/'ui.js').read_text('utf8').strip().endswith('init()')
  assert len(list(d.iterdir()))==10
  print(arch,'bundle launch paths, executable layout, QR and application files OK')

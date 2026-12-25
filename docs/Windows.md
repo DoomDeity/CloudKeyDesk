@@ -1,12 +1,23 @@
-﻿# 本机 API 密钥助手 2.6.2
+﻿# 本机 API 密钥助手 2.6.3
 
 Windows 10 / 11 · .NET Framework 4.8 · 无需管理员权限。解压便携包后双击「本机API密钥助手.exe」，也可直接运行单文件版。便携版不创建开始菜单快捷方式。
+
+## 数字人
+
+「数字人」集中管理 HeyGen、闪剪 AI、蝉镜 AI 和飞影数字人。HeyGen 和飞影保留原有代号和变量，已有组无需重新填写。连接指南也可按「数字人」筛选。
+
+- [HeyGen](https://developers.heygen.com/docs/quick-start) 仍使用 HEYGEN_API_KEY，MCP 可用账号登录。
+- [闪剪 AI](https://openapi-doc.shanjian.tv/7289369m0) 只填 API 密钥原值，不带 Bearer。助手使用 SHANJIAN_API_KEY。WorkBuddy 连接器另行授权。
+- [蝉镜 AI](https://doc.chanjing.cc/api/get-access-token.html)（也常写作「禅镜」）的 App ID 与 Secret Key 必须成对填写。助手用 CHANJING_APP_ID 和 CHANJING_APP_SECRET，分别对应 app_id 和 secret_key，不保存短期 AccessToken。[官方 MCP 指南](https://doc.chanjing.cc/mcp/mcp-server.html) 中的 APP_ID 和 APP_SECRET 只应在对应的连接器中映射，不会从其他应用的同名变量自动收录。
+- 飞影沿用 HIFLY_API_TOKEN。
+
+升级前建议导出加密备份。新版可读取 2.6.2 的配置。保存新平台后，请使用 2.6.3 或兼容版本打开密钥库和新备份，旧版不认识新增字段。
 
 ## 作者信息
 
 点击右上角「作者信息」即可联系作者 **飞云零狼 · FlWolf**。点击 [飞云零狼导航](https://nav.lumos.asia/)、[Lumos AI](https://lumos.asia/) 或 [FlyWolf World](https://flywolf.top/) 可在默认浏览器打开网站。微信二维码已嵌入程序，可离线显示，也可点击「保存二维码」保存原图。
 
-## 平台与接入方式
+## 2.6.1 起支持的平台与接入方式
 
 - 原有 95 个入口与调用代号均保留。增加 27 个独立凭据预设和 6 个复用入口。「模型平台」保留原来的五个平台，名称已更新。
 - OpenAI 图片及语音共用 OpenAI 项目密钥，Gemini 图片、语音与 Veo 共用 Gemini API Key，点播云剪辑复用火山引擎 AK/SK。实际模型权限与付费方案请在对应控制台核对。
@@ -54,7 +65,7 @@ Windows 10 / 11 · .NET Framework 4.8 · 无需管理员权限。解压便携包
 1. 在原电脑先保存密钥。要导出全部，先在「密钥管理」里切到「全部」并清空当前选择。要导出部分，勾选需要的项目，再点右上角「备份与恢复 → 加密导出」。如果已有勾选，默认只导出这些项。方舟普通和个人编程使用同一组凭据，备份时只计一次。
 2. 在两个隐藏框中输入同一个新的独立备份密码，12–256 个字符、至少 5 种不同字符，首尾不含空白。请勿使用 Windows 密码、云端登录密码或 API Key。密码只在本机窗口输入，不要发给任何人。**忘记备份密码无法找回。** 原电脑仍能打开时可另设密码重新导出。
 3. 选择可信的本地目录或移动盘，使用新文件名，确认范围与路径后保存。助手会校验生成的 `.ckbackup` 文件，不覆盖同名文件。工具不提供明文密钥表，不会主动上传。备份不要放进共享目录，请与密码分开保管。
-4. 在新电脑解压便携包，打开 2.6.2 或兼容版本，点击「备份与恢复 → 从备份导入」。在隐藏框中填写原备份密码，选择自己的备份文件，核对清单后确认。按产品和组名识别同名项，默认只补齐缺失配置。只有明确勾选允许替换并确认时才更新同名项。备份以外的配置保持不变。
+4. 在新电脑解压便携包，打开 2.6.3 或兼容版本，点击「备份与恢复 → 从备份导入」。在隐藏框中填写原备份密码，选择自己的备份文件，核对清单后确认。按产品和组名识别同名项，默认只补齐缺失配置。只有明确勾选允许替换并确认时才更新同名项。备份以外的配置保持不变。
 5. 正常约需 1–5 秒。密码错误、损坏或不兼容时不写入。提示异常请取消并重新核对。完成后在「已保存」筛选中检查。备份是导出时的快照，云端轮换后要重新导出，旧文件不会跟随变化。
 
 本地配置由 Windows 当前账户保护，跨机备份使用独立密码。备份采用 [Windows PBKDF2](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptderivekeypbkdf2) 派生加密和认证密钥，使用 [PBKDF2-HMAC-SHA256 600,000 次迭代](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)，每份备份随机生成盐和 IV。采用 AES-256-CBC 及 HMAC-SHA256，[先认证再解密](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)。
@@ -89,4 +100,4 @@ Windows 10 / 11 · .NET Framework 4.8 · 无需管理员权限。解压便携包
 
 ## 版本与文件
 
-2.6.2 为本地未签名的 Windows 便携版。源代码在「源码」目录，使用 .NET Framework 4.8 的编译器和 WPF。完整分类、服务说明与链接见 [API 与 MCP 完整分类表](API与MCP完整分类表.md)。
+2.6.3 为本地未签名的 Windows 便携版。源代码在「源码」目录，使用 .NET Framework 4.8 的编译器和 WPF。完整分类、服务说明与链接见 [API 与 MCP 完整分类表](API与MCP完整分类表.md)。

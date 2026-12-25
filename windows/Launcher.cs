@@ -3,7 +3,7 @@ using System.Linq;
 class Launcher {
     public static int Main(string[] args){
         if(args.Length==0||args[0]=="--help"){
-            Console.WriteLine("本机 API 密钥助手 2.6.2  |  只运行可信程序。请勿在命令行输入密钥。");
+            Console.WriteLine("本机 API 密钥助手 2.6.3  |  只运行可信程序。请勿在命令行输入密钥。");
             Console.WriteLine("ckrun --list     查看代号和地址     ckrun --check [代号,代号]     核对保存状态");
             Console.WriteLine("ckrun ark,speech python script.py   按原名提供凭据");
             Console.WriteLine("ckrun deepseek@工作 python script.py   按组名选择，不加 @组名 使用默认组");

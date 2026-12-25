@@ -36,7 +36,7 @@
     <StackPanel HorizontalAlignment="Left">
      <StackPanel Orientation="Horizontal">
       <Path Stroke="#53DECE" StrokeLineJoin="Round" StrokeThickness="2.5" VerticalAlignment="Center" Margin="0,0,12,0" Data="M14,1 L25,5 L25,14 Q24,22 14,27 Q4,22 3,14 L3,5 Z M9,13 L13,17 20,9"/>
-      <TextBlock FontSize="23" Foreground="White" FontWeight="Bold" Text="本机 API 密钥助手  2.6.2"/>
+      <TextBlock FontSize="23" Foreground="White" FontWeight="Bold" Text="本机 API 密钥助手  2.6.3"/>
       <TextBlock Name="Count" Foreground="#84E7DA" Margin="18,7,0,0" FontWeight="SemiBold"/>
      </StackPanel>
      <TextBlock Name="Device" Margin="0,6,0,0" Foreground="#B8CFE5" FontSize="13" TextTrimming="CharacterEllipsis" MaxWidth="366" HorizontalAlignment="Left"/>

@@ -15,7 +15,8 @@
   "语音",
   "图片",
   "剪辑",
-  "设计"
+  "设计",
+  "数字人"
  ],
  "order": [
   0,
@@ -23,6 +24,7 @@
   2,
   13,
   3,
+  16,
   12,
   14,
   15,
@@ -41,6 +43,7 @@
   "Coding Plan",
   "图片",
   "视频",
+  "数字人",
   "语音",
   "剪辑",
   "设计",
@@ -218,14 +221,6 @@
   ],
   [
    "视频",
-   "heygen",
-   "HeyGen",
-   "OAuth 登录",
-   "添加远程连接器并登录 HeyGen，MCP 无需另填平台 Key。",
-   "https://developers.heygen.com/docs/mcp"
-  ],
-  [
-   "视频",
    "runway",
    "Runway",
    "账号授权",
@@ -258,14 +253,6 @@
   ],
   [
    "视频",
-   "hifly",
-   "飞影数字人",
-   "OAuth 或 Token",
-   "在助手里连接飞影，选账号授权或按官方要求使用接口令牌。",
-   "https://hifly.cc/study/vocation/all/codex-hifly-mcp.html"
-  ],
-  [
-   "视频",
    "workrally",
    "腾讯 WorkRally",
    "CLI 连接 MCP",
@@ -287,6 +274,38 @@
    "OAuth 或 API Key",
    "按客户端能力选择登录授权或密钥方式，确认工作区及生成费用。",
    "https://lumalabs.ai/mcp"
+  ],
+  [
+   "数字人",
+   "heygen",
+   "HeyGen",
+   "OAuth 登录",
+   "添加远程连接器并登录 HeyGen，MCP 无需另填平台 Key。",
+   "https://developers.heygen.com/docs/mcp"
+  ],
+  [
+   "数字人",
+   "hifly",
+   "飞影数字人",
+   "OAuth 或 Token",
+   "在助手里连接飞影，选账号授权或按官方要求使用接口令牌。",
+   "https://hifly.cc/study/vocation/all/codex-hifly-mcp.html"
+  ],
+  [
+   "数字人",
+   "shanjian",
+   "闪剪 AI",
+   "WorkBuddy 连接器",
+   "在 WorkBuddy 连接器中搜索「闪剪」，按提示登录闪剪授权。若账号未显示该入口，可在助手中单独配置开放平台 API Key。",
+   "https://news.mydrivers.com/1/1172/1172704.htm"
+  ],
+  [
+   "数字人",
+   "chanjing",
+   "蝉镜 AI",
+   "App ID 和 Secret",
+   "远程 MCP 按官方说明配置 X-Chanjing-App-Id 和 X-Chanjing-App-Secret。使用本地 Stdio 时将两项分别映射为 APP_ID 和 APP_SECRET，勿分享带密钥的 URL。",
+   "https://doc.chanjing.cc/mcp/mcp-server.html"
   ],
   [
    "语音",
@@ -1576,22 +1595,22 @@
   },
   {
    "no": 42,
-   "id": "hifly",
-   "group": 3,
-   "title": "飞影数字人",
-   "hint": "从个人中心的「API 明细」获取 Token，仅填原值，不加 Bearer。",
-   "url": "https://hifly.cc/intro/api.html",
-   "endpoint": "https://api.hifly.cc",
+   "id": "heygen",
+   "group": 16,
+   "title": "HeyGen",
+   "hint": "填写 HeyGen 开发者平台的 API Key。使用远程 MCP 时可直接登录授权。",
+   "url": "https://platform.heygen.com/api-keys",
+   "endpoint": "https://api.heygen.com/v3",
    "names": [
-    "HIFLY_API_TOKEN"
+    "HEYGEN_API_KEY"
    ],
-   "tags": "视频 合成",
-   "docs": "https://api.hifly.cc/hifly.html",
+   "tags": "数字人 视频 合成",
+   "docs": "https://developers.heygen.com/docs/quick-start",
    "anth": "",
    "alias": "",
    "ref": "",
    "fields": [
-    "API Token"
+    "API Key"
    ],
    "openai": false
   },
@@ -1731,22 +1750,22 @@
   },
   {
    "no": 49,
-   "id": "heygen",
-   "group": 3,
-   "title": "HeyGen",
-   "hint": "使用 HeyGen Platform 的 API Key，按视频任务授予所需权限。",
-   "url": "https://platform.heygen.com/api-keys",
-   "endpoint": "https://api.heygen.com/v3",
+   "id": "hifly",
+   "group": 16,
+   "title": "飞影数字人",
+   "hint": "从个人中心的「API 明细」获取 Token，仅填原值，不加 Bearer。",
+   "url": "https://hifly.cc/intro/api.html",
+   "endpoint": "https://api.hifly.cc",
    "names": [
-    "HEYGEN_API_KEY"
+    "HIFLY_API_TOKEN"
    ],
-   "tags": "视频 合成",
-   "docs": "https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained",
+   "tags": "数字人 视频 合成",
+   "docs": "https://api.hifly.cc/hifly.html",
    "anth": "",
    "alias": "",
    "ref": "",
    "fields": [
-    "API Key"
+    "API Token"
    ],
    "openai": false
   },
@@ -3406,6 +3425,50 @@
   },
   {
    "no": 128,
+   "id": "shanjian",
+   "title": "闪剪 AI",
+   "hint": "在闪剪 AI 开放平台的「API 密钥」中创建。只填写密钥原值，不含 Bearer 前缀。",
+   "url": "https://dev.shanjian.tv/",
+   "endpoint": "原始变量 · 闪剪 AI 开放平台",
+   "names": [
+    "SHANJIAN_API_KEY"
+   ],
+   "tags": "数字人 口播 剪辑",
+   "docs": "https://openapi-doc.shanjian.tv/7289369m0",
+   "fields": [
+    "API Key"
+   ],
+   "group": 16,
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "openai": false
+  },
+  {
+   "no": 129,
+   "id": "chanjing",
+   "title": "蝉镜 AI",
+   "hint": "填写同一应用的开放接口 ID 和密钥（secret_key）。不要填写临时 AccessToken。",
+   "url": "https://www.chanjing.cc/platform/api_keys",
+   "endpoint": "https://open-api.chanjing.cc",
+   "names": [
+    "CHANJING_APP_ID",
+    "CHANJING_APP_SECRET"
+   ],
+   "tags": "数字人 口播 合成",
+   "docs": "https://doc.chanjing.cc/api/get-access-token.html",
+   "fields": [
+    "App ID",
+    "Secret Key"
+   ],
+   "group": 16,
+   "anth": "",
+   "alias": "",
+   "ref": "",
+   "openai": false
+  },
+  {
+   "no": 130,
    "id": "token",
    "group": 5,
    "title": "自定义 API Key / Token",

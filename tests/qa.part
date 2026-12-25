@@ -26,7 +26,7 @@ async function testRun(){
  }
  try{
   await wait()
-  assert.equal(await js('C.sites.length'),128);assert.equal(await js('C.guides.length'),81)
+  assert.equal(await js('C.sites.length'),130);assert.equal(await js('C.guides.length'),83)
   await shot('home')
   await click('author');await shot('author');await click('close')
   await click('guide','openai');assert.equal(await js("document.querySelectorAll('#links .tile').length"),1)
@@ -34,6 +34,17 @@ async function testRun(){
   await click('filter','14');await click('guide','volc-vod');await click('jump','volc-vod');assert.equal(await js('filter'),4)
   await click('filter','2')
   await click('guide','#coding');assert.equal(await js("document.querySelectorAll('#links .tile').length"),3);await click('close')
+  await click('filter','16')
+  assert.equal(await js('shown.map(r=>r.id).join()'),'heygen,hifly,shanjian,chanjing')
+  await shot('avatars')
+  await click('guide','#avatar')
+  assert.equal(await js("document.querySelectorAll('#links .tile').length"),4)
+  await input('#term','禅镜')
+  assert.equal(await js("document.querySelectorAll('#links .tile').length"),1)
+  await click('jump','chanjing')
+  assert.equal(await js("document.querySelectorAll('[data-key=chanjing]').length"),2)
+  await click('guide','shanjian');await click('jump','shanjian')
+  assert.equal(await js("document.querySelectorAll('[data-key=shanjian]').length"),1)
   log('GUIDE_OK')
   await click('filter','0')
   const sel='[data-key="deepseek"]'
@@ -64,7 +75,7 @@ async function testRun(){
   const widths=await js("Array.from(document.querySelectorAll('article')).every(x=>x.scrollWidth<=x.clientWidth+1)")
   assert(widths)
   await click('filter','-1')
-  assert(await js('document.querySelectorAll("article").length>=128'))
+  assert(await js('document.querySelectorAll("article").length>=130'))
   log('SCAN_AND_LAYOUT_OK')
   log('ALL_OK')
  }catch(e){log('FAILED '+e.name+' '+e.stack.split('\n').slice(0,4).join(' ').slice(0,300));await shot('error')}

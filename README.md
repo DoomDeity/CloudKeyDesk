@@ -2,20 +2,24 @@
 
 为同时使用多个 AI 工具的人整理 API Key、Token 和成对凭据。密钥保存在自己的电脑上。可以只把选中的组交给一个指定程序，或用加密备份在 Windows 与 Mac 之间迁移。
 
-## 下载 2.6.2
+## 2.6.3 更新
+
+新增「数字人」分类，依次显示 HeyGen、飞影数字人、闪剪 AI 和蝉镜 AI。HeyGen 和飞影沿用原有密钥。闪剪填写 API Key，蝉镜填写 App ID 与 Secret Key。升级前建议导出加密备份，保存新平台后请使用 2.6.3 或兼容版本读取。
+
+## 下载 2.6.3
 
 | 系统 | 发布附件 | 使用说明 |
 | --- | --- | --- |
-| Windows 10 / 11 | [CloudKeyDesk.exe](https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.2/CloudKeyDesk-2.6.2-Windows.exe) | [Windows 操作指南](docs/Windows.md) |
-| macOS 13+ · Apple 芯片 | [Apple Silicon 测试版](https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.2-macOS-beta/CloudKeyDesk-2.6.2-macOS-Apple-Silicon.zip) | [Mac 操作指南](macos/使用说明.md) |
-| macOS 13+ · Intel | [Intel 测试版](https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.2-macOS-beta/CloudKeyDesk-2.6.2-macOS-Intel.zip) | [Mac 操作指南](macos/使用说明.md) |
+| Windows 10 / 11 | [CloudKeyDesk.exe](https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.3/CloudKeyDesk-2.6.3-Windows.exe) | [Windows 操作指南](docs/Windows.md) |
+| macOS 13+ · Apple 芯片 | [Apple Silicon 测试版](https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.3-macOS-beta/CloudKeyDesk-2.6.3-macOS-Apple-Silicon.zip) | [Mac 操作指南](macos/使用说明.md) |
+| macOS 13+ · Intel | [Intel 测试版](https://github.com/DoomDeity/CloudKeyDesk/releases/download/v2.6.3-macOS-beta/CloudKeyDesk-2.6.3-macOS-Intel.zip) | [Mac 操作指南](macos/使用说明.md) |
 
 请从 [Releases](https://github.com/DoomDeity/CloudKeyDesk/releases) 选择对应的 EXE 或应用 ZIP。GitHub 自动生成的 Source code 压缩包用于构建。发布附件附有 SHA-256 校验值。Windows 版未作商业签名，macOS 版未使用 Apple Developer ID 签名或公证，系统可能阻止运行。请先用模拟凭据试用，遵守设备安全策略。
 
 ## 常见用法
 
 - **已有密钥**　打开「从本机收录」，核对来源和平台后逐项选择，点「一键加密保存」。只检查指定的变量及应用配置，不清除原始来源。同一平台的不同密钥可以另存为命名组。
-- **新平台**　从 16 个分类查找 115 个独立预设、12 个共用凭据入口和自定义项。[完整分类表](docs/API与MCP完整分类表.md) 也列出了 MCP、插件和账号登录方式。连接指南只提供说明与跳转。
+- **新平台**　从 17 个分类查找 117 个独立预设、12 个共用凭据入口和自定义项。[完整分类表](docs/API与MCP完整分类表.md) 也列出了 MCP、插件和账号登录方式。连接指南只提供说明与跳转。
 - **换电脑**　在原设备加密导出 `.ckbackup`，在新设备核对导入范围。默认跳过已有同名组。密码无法找回，请与备份分开保管。
 - **临时使用**　仅向可信且支持相应环境变量的程序提供密钥。启动的程序及其子进程可以读取这些值。已启动实例可能不会接收新设置。
 
@@ -29,7 +33,7 @@
 | 本地加密和程序启动 | [Shared.cs](windows/Shared.cs) | [local.js](macos/app/local.js) · [main.js](macos/app/main.js) |
 | 跨平台备份 | [Transfer.cs](windows/Transfer.cs) | [core.js](macos/app/core.js) |
 
-## 2.6.2 验证结果
+## 2.6.2 历史验证记录
 
 [Windows、Apple 芯片和 Intel 自动测试](https://github.com/DoomDeity/CloudKeyDesk/actions/runs/50853527923)均通过。Windows 验证了 118 组模拟凭据在两种实现之间往返后 134 个字段一致。两种 macOS 15 运行器分别验证了打包后的命令行启动，并用隔离配置测试界面、系统加密存储、导出、删除和恢复。
 

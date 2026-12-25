@@ -215,7 +215,7 @@ internal partial class Desk {
         Find<TextBlock>("Empty").Text=manage?"还没有保存的密钥。请先在「填写密钥」中添加。":"当前没有匹配的项目。";
         Find<TextBlock>("Empty").Visibility=count==0?Visibility.Visible:Visibility.Collapsed;
         Find<TextBlock>("Intro").Text=manage?"勾选密钥后可加密导出或批量删除。全选只作用于当前列表，切换分类保留已选项。":
-            new[]{"通用模型与 MaaS 服务使用普通 API Key。编程套餐请到 Coding Plan。","多模型平台和模型社区。魔搭使用访问令牌，程序可将它用作 API Key。","这里只填套餐密钥。Codex、Claude Code 和 GitHub Copilot 的账号登录见下方指南。","共用密钥的服务可直接跳转到对应配置。","火山引擎、阿里云与腾讯云的云资源凭据。请用最小权限子账号，避免主账号密钥。","为其他工具设置自定义密钥和环境变量名。","按账号或工作空间分别保存。","搜索与网页读取服务。Serper 和 SerpApi 分别配置。","按社媒数据供应商分别配置。","仅填写接口密钥，勿填证券账号或交易密码。","两个自有服务分别保存。不会改写 WorkBuddy 的配置。","和风天气需同时提供 API Host。","配音、合成、转写与说话人识别。","图片生成、修图与图像处理接口。","视频精修、内容提取、时间线与批量渲染。","用于商品图与版式设计的工具。","按需填写，未使用的平台可留空。","已加密保存的密钥。点击修改可更新当前组。","即将保存以下输入。请核对平台和组名。"}[active];
+            new[]{"通用模型与 MaaS 服务使用普通 API Key。编程套餐请到 Coding Plan。","多模型平台和模型社区。魔搭使用访问令牌，程序可将它用作 API Key。","这里只填套餐密钥。Codex、Claude Code 和 GitHub Copilot 的账号登录见下方指南。","共用密钥的服务可直接跳转到对应配置。","火山引擎、阿里云与腾讯云的云资源凭据。请用最小权限子账号，避免主账号密钥。","为其他工具设置自定义密钥和环境变量名。","按账号或工作空间分别保存。","搜索与网页读取服务。Serper 和 SerpApi 分别配置。","按社媒数据供应商分别配置。","仅填写接口密钥，勿填证券账号或交易密码。","两个自有服务分别保存。不会改写 WorkBuddy 的配置。","和风天气需同时提供 API Host。","配音、合成、转写与说话人识别。","图片生成、修图与图像处理接口。","视频精修、内容提取、时间线与批量渲染。","用于商品图与版式设计的工具。","数字人口播与形象合成。蝉镜（禅镜）需要同时填写 App ID 和 Secret Key。","按需填写，未使用的平台可留空。","已加密保存的密钥。点击修改可更新当前组。","即将保存以下输入。请核对平台和组名。"}[active];
         Find<Button>("Guide").Content=active==2?"编程工具登录与 MCP →":"MCP 与插件连接指南 →";
         Find<ScrollViewer>("Scroll").ScrollToTop();
         if(manage)SelectionChanged();
@@ -282,6 +282,7 @@ internal partial class Desk {
             case "kling":return "MCP";
             case "libtv":return "MCP";
             case "runway":return "MCP";
+            case "shanjian":case "chanjing":
             case "heygen":return "MCP";
             case "higgsfield":return "MCP";
             case "flova":return "MCP";
@@ -348,7 +349,8 @@ internal partial class Desk {
         close.Padding=new Thickness(17,8,17,8);close.Margin=new Thickness(0,8,0,0);DockPanel.SetDock(close,Dock.Bottom);root.Children.Add(close);
         var list=new StackPanel{Margin=new Thickness(0,0,7,0)};
         root.Children.Add(new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=list});
-        var categories=new[]{"全部分类","模型与 MaaS","模型平台","Coding Plan","图片","视频","语音","剪辑","设计","云平台凭据","笔记与知识库","搜索与网页","社媒数据","金融与企业","邮件与天气","开发文档","编程工具登录","插件与本机工具","创作平台官网"};
+        var categories=new[]{"全部分类","模型与 MaaS","模型平台","Coding Plan","图片","视频","数字人","语音","剪辑","设计","云平台凭据","笔记与知识库","搜索与网页","社媒数据","金融与企业","邮件与天气","开发文档","编程工具登录","插件与本机工具","创作平台官网"};
+        int mcpEnd=Array.IndexOf(categories,"开发文档");
         var filters=new DockPanel{Margin=new Thickness(0,8,0,9)};header.Children.Add(filters);
         var choose=new ComboBox{ItemsSource=categories,SelectedIndex=0,Width=148,Height=32,VerticalContentAlignment=VerticalAlignment.Center};
         System.Windows.Automation.AutomationProperties.SetName(choose,"按用途筛选连接方式");
@@ -365,10 +367,10 @@ internal partial class Desk {
         var headings=new Dictionary<int,TextBlock>();
         Action<int,string,string,string,string,string> add=(i,id,t,auth,h,u)=>{
             if(!headings.ContainsKey(i)){
-                var title=Line((i<=15?"MCP  /  ":"")+categories[i],15,"#126D63",true);
+                var title=Line((i<=mcpEnd?"MCP  /  ":"")+categories[i],15,"#126D63",true);
                 headings.Add(i,title);list.Children.Add(title);
             }
-            GuideRow(list,t+"  ·  "+auth,h,i<=15?"MCP 说明":i<18?"使用说明":"官网",u,id,dlg);
+            GuideRow(list,t+"  ·  "+auth,h,i<=mcpEnd?"MCP 说明":i<categories.Length-1?"使用说明":"官网",u,id,dlg);
             var card=(Border)list.Children[list.Children.Count-1];
             cards[card]=Tuple.Create(i,id,t+" "+id+(id==""?"":" "+Site.Resolve(id).Title));
             if(initial!=""&&initial==id&&query.Text=="")query.Text=t;
@@ -393,81 +395,83 @@ internal partial class Desk {
         add(5,"","TapNow","浏览器登录","添加 TapNow MCP 后登录并授权画布访问，无需另填 API Key。","https://www.tapnow.ai/zh/mcp");
         add(5,"flova","Flova","浏览器授权","按 Flova 的 MCP 或 CLI 流程授权创意空间。Agent Key 另有独立入口。","https://www.flova.ai/en/docs/features/integrations/creative-space/");
         add(5,"higgsfield","Higgsfield","OAuth 登录","用账号授权 MCP。开发者 API 的 ID 与 Secret 只供直连。","https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp");
-        add(5,"heygen","HeyGen","OAuth 登录","添加远程连接器并登录 HeyGen，MCP 无需另填平台 Key。","https://developers.heygen.com/docs/mcp");
         add(5,"runway","Runway","账号授权","生成媒体选择 mcp.runwayml.com。Runway Dev MCP 用于查询任务、路由和文档，二者分开。","https://docs.dev.runwayml.com/guides/mcp/");
         add(5,"libtv","LibTV","OAuth 登录","按官方插件说明添加远程 MCP，通过浏览器授权。直接使用 Skill 时可选 Access Key。","https://github.com/liblib-ai/marketplace");
         add(5,"kling","可灵 Kling","账号授权","按账号所在地区选择可用的可灵 MCP。国内开发者接口另用同一应用的 AK / SK。","https://kling.ai/app/mcp/guide");
         add(5,"vidu","Vidu","API Key","按 Vidu 教程配置本地 MCP 服务，核对密钥所属站点、接口权限和额度。","https://platform.vidu.com/docs/api-reference/other-documentation/mcp/mcp-guide");
-        add(5,"hifly","飞影数字人","OAuth 或 Token","在助手里连接飞影，选账号授权或按官方要求使用接口令牌。","https://hifly.cc/study/vocation/all/codex-hifly-mcp.html");
         add(5,"workrally","腾讯 WorkRally","CLI 连接 MCP","官方 CLI 可调用 WorkRally MCP 工具。按 CLI 说明配置密钥，未确认可直接粘贴的通用远程地址。","https://github.com/Tencent/workrally/");
         add(5,"ltx","LTX","浏览器授权","通过官方托管 MCP 登录并选择计费组织。继续使用开发者接口时单独配置 LTX Key。","https://github.com/Lightricks/ltx-cursor-plugin");
         add(5,"luma","Luma","OAuth 或 API Key","按客户端能力选择登录授权或密钥方式，确认工作区及生成费用。","https://lumalabs.ai/mcp");
-        add(6,"elevenlabs","ElevenLabs","API Key","在「语音」保存密钥，按官方 MCP 说明向连接器提供 ELEVENLABS_API_KEY。","https://github.com/elevenlabs/elevenlabs-mcp");
-        add(6,"fish","Fish Audio","OAuth 登录","用 Fish Audio 账号授权 MCP。API 直连另用 FISH_API_KEY。","https://docs.fish.audio/overview/mcp");
-        add(6,"cartesia","Cartesia","登录或 API Key","托管服务使用账号登录。本地运行时按官方包说明配置密钥。","https://www.cartesia.ai/mcp");
-        add(6,"assembly","AssemblyAI","OAuth 或 API Key","语音转写与分析使用 mcp.assemblyai.com/mcp，文档查询服务另列在官方说明中。","https://www.assemblyai.com/changelog");
-        add(7,"","剪映","本机客户端","按官网配置剪映 MCP，在本机登录剪映，先核对草稿读取范围。","https://www.jianying.com/?page=mcp&tab=other");
-        add(7,"bibigpt","BibiGPT","OAuth 或 Token","用于音视频摘要。支持网页登录的客户端可授权，其他客户端可按文档设置 API Token。","https://bibigpt.co/en/agent");
-        add(7,"shotstack","Shotstack","OAuth 或 API Key","连接远程剪辑工具。请核对沙盒和正式环境，正式渲染可能收费。","https://shotstack.io/docs/guide/agents/mcp-server/");
-        add(7,"creatomate","Creatomate","浏览器授权","托管 MCP 登录后按提示选择项目。REST 接口单独使用项目 API Key。","https://creatomate.com/docs/fundamentals/getting-started/mcp-integration");
-        add(7,"volc-vod","火山点播 · 云剪辑","AK / SK","通过 VOD MCP 配置火山引擎凭据，可按需启用剪辑工具。","https://docs.volcengine.com/docs/video-on-demand/vod-mcp-integration-guide?lang=en");
-        add(8,"figma","Figma","账号授权","连接设计文件时按客户端提示授权。独立 REST API 令牌仅用于自有接口调用。","https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/");
-        add(8,"","Canva","账号授权","在支持的客户端中登录 Canva，核对团队及设计访问范围，勿复制网页登录凭证。","https://www.canva.com/resources/connect-canva-to-ai-agent/");
-        add(9,"iam","火山引擎 · 通用云服务","OAuth 或本机配置","远程服务使用账号授权。本机 ve mcp 使用自身配置，是否需要 AK/SK 取决于本地配置。","https://docs.volcengine.com/docs/agent-toolkit/cli-and-mcp?lang=zh");
-        add(9,"aliyun","阿里云 OpenAPI","按部署方式授权","按阿里云官方说明选择配置文件等凭据来源。不要向客户端提供主账号密钥。","https://github.com/aliyun/alibabacloud-api-mcp-server/blob/main/README-EN.md");
-        add(10,"","Plaud","账号授权","按区域选择连接器，使用录音所属账号登录，只授权必要的笔记范围。","https://support.plaud.ai/hc/en-us/articles/57751078986265-Plaud-MCP");
-        add(10,"getnote","得到大脑","应用凭据","按服务端指引配置 MCP。开发者 OpenAPI 使用同一应用的 API Key 和 Client ID。","https://doc.biji.com/docs/FmYfw0yXsiXdTtkVzhLcuX8lnxd");
-        add(10,"siyuan","思源笔记","实例授权","支持内置 MCP 的版本使用实例的 /mcp 路径，按版本配置 API Token 等授权。请核对工作空间。","https://github.com/siyuan-note/siyuan/issues/19867");
-        add(10,"ima","腾讯 ima","按客户端授权","使用 ima MCP 时，按客户端指引核对账号和授权。OpenAPI 使用 API Key 和 Client ID，请勿复制登录令牌。","https://ima.qq.com/agent-interface");
-        add(10,"lexiang","腾讯乐享","OAuth 或访问令牌","优先使用账号授权。选用访问令牌时核对企业、知识库和有效期。","https://developer.cloud.tencent.com/mcp/server/11802");
-        add(10,"notion","Notion","OAuth 登录","官方托管 MCP 通过授权连接工作区。独立 API 令牌供自己的应用使用。","https://developers.notion.com/docs/mcp");
-        add(10,"feishu","飞书 / Lark","应用或用户授权","使用官方 OpenAPI MCP，按所需操作授权应用或用户，仅开通必要工具。","https://github.com/larksuite/lark-openapi-mcp");
-        add(11,"anysearch","AnySearch","API Key","使用官方 MCP 服务，按指引配置 ANYSEARCH_API_KEY。","https://github.com/anysearch-ai/anysearch-mcp-server");
-        add(11,"jina","Jina AI","按接口授权","添加 mcp.jina.ai 服务，需鉴权时按官方说明提供 Jina Key。","https://docs.jina.ai/");
-        add(11,"serpapi","SerpApi","API Key","按官方指南连接 SerpApi，勿把带凭据的完整配置地址发到聊天。","https://serpapi.com/integrations/mcp");
-        add(11,"sgai","ScrapeGraphAI","API Key","使用官方托管 MCP，按说明在客户端的安全配置中提供开发者密钥。","https://scrapegraphai.com/blog/scrapegraphai-mcp-server");
-        add(11,"tavily","Tavily","按客户端授权","按官方接入步骤选择远程或本地方式，避免分享含密钥的 URL。","https://docs.tavily.com/documentation/mcp");
-        add(11,"exa","Exa","按服务授权","通过官方 MCP 搜索网页与代码。需要个人额度时按服务提示配置 API Key。","https://docs.exa.ai/reference/exa-mcp");
-        add(11,"firecrawl","Firecrawl","账号或 API Key","连接官方服务以读取、提取和抓取网页。请先核对目标范围。","https://docs.firecrawl.dev/mcp-server");
-        add(11,"brave","Brave Search","API Key","配置官方搜索服务，使用 Brave Search API 的订阅密钥。","https://github.com/brave/brave-search-mcp-server");
-        add(11,"perplexity","Perplexity","API Key","按官方 MCP 配置 Perplexity 的 API Key，网页订阅登录单独管理。","https://github.com/perplexityai/modelcontextprotocol");
-        add(12,"scrapecreators","ScrapeCreators","API Key","按 MCP 集成文档配置账号的开发者密钥。仅启用需要的数据服务。","https://docs.scrapecreators.com/integrations/mcp/");
-        add(12,"redfox","红狐 RedFox","API Key","选择对应社媒平台的 MCP。官方支持本机标准输入输出或远程 HTTP 接入。","https://github.com/redfox-data/redfox-mcp");
-        add(12,"lingzao","灵造 AI","API Key","按官方说明优先用请求头配置。不要转发带密钥的地址。","https://ai-mix.chuhaibang.com/open-api/mcp");
-        add(12,"apify","Apify","OAuth 或 Token","官方远程服务可登录授权。本地方式使用限定权限的 API Token。","https://docs.apify.com/platform/integrations/mcp");
-        add(13,"yicai","第一财经｜新1线·知城","API Key","按知城指南获取 MCP 配置。使用金融证券分组的知城密钥，不复制整段配置到密钥框。","https://www.datayicai.com/reports/mcp");
-        add(13,"jin10","金十数据","MCP Token","在智能开放平台申请 MCP Token。仅当已确认凭据类型时才使用，不能默认复用其他产品的 Key。","https://mcp.jin10.com/app/doc.html");
-        add(13,"ths","同花顺 iFinD","按产品授权","进入 iFinD MCP 服务核对金融数据权限和专用凭据。其他同花顺产品的密钥不保证通用。","https://mcp.51ifind.com/");
-        add(13,"qcc","企查查","API Key","按目标客户端选择官方接入指南，确认智能体平台的 API Key 和使用权限。","https://agent.qcc.com/guide?platform=qianwen");
-        add(13,"tushare","Tushare Pro","按账号配置","在个人中心查看 MCP 配置，切勿转发含 Token 的配置地址。","https://tushare.pro/document/1?doc_id=553");
-        add(13,"alphavantage","Alpha Vantage","按服务授权","按官网配置金融数据访问权限。核对实时与历史数据的授权。","https://mcp.alphavantage.co/");
-        add(14,"resend","Resend","OAuth 登录","用账号授权远程 MCP，确认允许的邮件操作。API 调用另用 Resend 密钥。","https://resend.com/docs/mcp-server");
-        add(15,"deepgram","Deepgram · 文档查询","仅查开发文档","此 MCP 用于检索开发文档。语音转写和合成仍需使用 API 或 CLI。","https://developers.deepgram.com/developer-tools/agentic-tools");
-        add(15,"openai","OpenAI · 开发文档","文档查询","官方 Docs MCP 用于查询开发文档。生成内容需另外使用 API。","https://developers.openai.com/learn/docs-mcp");
-        add(15,"gemini","Gemini · 开发文档","文档查询","Gemini Docs MCP 提供文档检索，地址为 gemini-api-docs-mcp.dev。调用模型请使用项目密钥。","https://ai.google.dev/gemini-api/docs/api-key");
-        add(16,"openai","Codex","账号登录或 API Key","在 Codex 中按需登录 ChatGPT 或使用 API。若选 API，可在「模型与 MaaS」保存 OpenAI 项目密钥。","https://developers.openai.com/codex/auth");
-        add(16,"claude","Claude Code","账号登录或 API Key","订阅由 Claude Code 登录。使用独立 API 时保管 Anthropic Console 密钥。","https://code.claude.com/docs/en/authentication");
-        add(16,"","GitHub Copilot","账号登录","在编辑器中登录已开通 Copilot 的 GitHub 账号，不要把个人令牌当作订阅密钥。","https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension");
-        add(17,"looki","Looki","插件登录","选择账号所在地区的插件并在手机授权。开发者 API Key 另存于笔记与记忆。","https://www.looki.ai/blogs/news/looki-for-codex");
-        add(17,"ticnote","TicNote","连接器或 Skill","在客户端选 TicNote 连接器授权。直连 API 或 Skill 时按官方说明配置。","https://www.ticnote.cn/zh/skill");
-        add(17,"","美图秀秀与 Wink","客户端或 CLI","请按已安装工具的登录提示授权。美图开放平台和开拍密钥分别配置。","https://github.com/meitu/meitu-cli");
-        add(18,"","花生 AI","网页","文案转视频。未核实独立密钥或官方 MCP，请从官网登录。","https://www.huasheng.cn/home");
-        add(18,"","Nova AI","网页","山海星辰的短剧、漫剧和视频平台。独立 API 与 MCP 待确认。","https://nova.shanhaix.com/");
-        add(18,"","TrackBox","网页","影视团队的 AI 工作台。独立 API 与 MCP 待确认。","https://trackboxai.com/");
+        add(6,"heygen","HeyGen","OAuth 登录","添加远程连接器并登录 HeyGen，MCP 无需另填平台 Key。","https://developers.heygen.com/docs/mcp");
+        add(6,"hifly","飞影数字人","OAuth 或 Token","在助手里连接飞影，选账号授权或按官方要求使用接口令牌。","https://hifly.cc/study/vocation/all/codex-hifly-mcp.html");
+        add(6,"shanjian","闪剪 AI","WorkBuddy 连接器","在 WorkBuddy 连接器中搜索「闪剪」，按提示登录闪剪授权。若账号未显示该入口，可在助手中单独配置开放平台 API Key。","https://news.mydrivers.com/1/1172/1172704.htm");
+        add(6,"chanjing","蝉镜 AI","App ID 和 Secret","远程 MCP 按官方说明配置 X-Chanjing-App-Id 和 X-Chanjing-App-Secret。使用本地 Stdio 时将两项分别映射为 APP_ID 和 APP_SECRET，勿分享带密钥的 URL。","https://doc.chanjing.cc/mcp/mcp-server.html");
+        add(7,"elevenlabs","ElevenLabs","API Key","在「语音」保存密钥，按官方 MCP 说明向连接器提供 ELEVENLABS_API_KEY。","https://github.com/elevenlabs/elevenlabs-mcp");
+        add(7,"fish","Fish Audio","OAuth 登录","用 Fish Audio 账号授权 MCP。API 直连另用 FISH_API_KEY。","https://docs.fish.audio/overview/mcp");
+        add(7,"cartesia","Cartesia","登录或 API Key","托管服务使用账号登录。本地运行时按官方包说明配置密钥。","https://www.cartesia.ai/mcp");
+        add(7,"assembly","AssemblyAI","OAuth 或 API Key","语音转写与分析使用 mcp.assemblyai.com/mcp，文档查询服务另列在官方说明中。","https://www.assemblyai.com/changelog");
+        add(8,"","剪映","本机客户端","按官网配置剪映 MCP，在本机登录剪映，先核对草稿读取范围。","https://www.jianying.com/?page=mcp&tab=other");
+        add(8,"bibigpt","BibiGPT","OAuth 或 Token","用于音视频摘要。支持网页登录的客户端可授权，其他客户端可按文档设置 API Token。","https://bibigpt.co/en/agent");
+        add(8,"shotstack","Shotstack","OAuth 或 API Key","连接远程剪辑工具。请核对沙盒和正式环境，正式渲染可能收费。","https://shotstack.io/docs/guide/agents/mcp-server/");
+        add(8,"creatomate","Creatomate","浏览器授权","托管 MCP 登录后按提示选择项目。REST 接口单独使用项目 API Key。","https://creatomate.com/docs/fundamentals/getting-started/mcp-integration");
+        add(8,"volc-vod","火山点播 · 云剪辑","AK / SK","通过 VOD MCP 配置火山引擎凭据，可按需启用剪辑工具。","https://docs.volcengine.com/docs/video-on-demand/vod-mcp-integration-guide?lang=en");
+        add(9,"figma","Figma","账号授权","连接设计文件时按客户端提示授权。独立 REST API 令牌仅用于自有接口调用。","https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/");
+        add(9,"","Canva","账号授权","在支持的客户端中登录 Canva，核对团队及设计访问范围，勿复制网页登录凭证。","https://www.canva.com/resources/connect-canva-to-ai-agent/");
+        add(10,"iam","火山引擎 · 通用云服务","OAuth 或本机配置","远程服务使用账号授权。本机 ve mcp 使用自身配置，是否需要 AK/SK 取决于本地配置。","https://docs.volcengine.com/docs/agent-toolkit/cli-and-mcp?lang=zh");
+        add(10,"aliyun","阿里云 OpenAPI","按部署方式授权","按阿里云官方说明选择配置文件等凭据来源。不要向客户端提供主账号密钥。","https://github.com/aliyun/alibabacloud-api-mcp-server/blob/main/README-EN.md");
+        add(11,"","Plaud","账号授权","按区域选择连接器，使用录音所属账号登录，只授权必要的笔记范围。","https://support.plaud.ai/hc/en-us/articles/57751078986265-Plaud-MCP");
+        add(11,"getnote","得到大脑","应用凭据","按服务端指引配置 MCP。开发者 OpenAPI 使用同一应用的 API Key 和 Client ID。","https://doc.biji.com/docs/FmYfw0yXsiXdTtkVzhLcuX8lnxd");
+        add(11,"siyuan","思源笔记","实例授权","支持内置 MCP 的版本使用实例的 /mcp 路径，按版本配置 API Token 等授权。请核对工作空间。","https://github.com/siyuan-note/siyuan/issues/19867");
+        add(11,"ima","腾讯 ima","按客户端授权","按客户端指引核对账号与授权。OpenAPI 使用 API Key 和 Client ID。","https://ima.qq.com/agent-interface");
+        add(11,"lexiang","腾讯乐享","OAuth 或访问令牌","优先使用账号授权。选用访问令牌时核对企业、知识库和有效期。","https://developer.cloud.tencent.com/mcp/server/11802");
+        add(11,"notion","Notion","OAuth 登录","官方托管 MCP 通过授权连接工作区。独立 API 令牌供自己的应用使用。","https://developers.notion.com/docs/mcp");
+        add(11,"feishu","飞书 / Lark","应用或用户授权","使用官方 OpenAPI MCP，按所需操作授权应用或用户，仅开通必要工具。","https://github.com/larksuite/lark-openapi-mcp");
+        add(12,"anysearch","AnySearch","API Key","使用官方 MCP 服务，按指引配置 ANYSEARCH_API_KEY。","https://github.com/anysearch-ai/anysearch-mcp-server");
+        add(12,"jina","Jina AI","按接口授权","添加 mcp.jina.ai 服务，需鉴权时按官方说明提供 Jina Key。","https://docs.jina.ai/");
+        add(12,"serpapi","SerpApi","API Key","按官方指南连接 SerpApi，勿把带凭据的完整配置地址发到聊天。","https://serpapi.com/integrations/mcp");
+        add(12,"sgai","ScrapeGraphAI","API Key","使用官方托管 MCP，按说明在客户端的安全配置中提供开发者密钥。","https://scrapegraphai.com/blog/scrapegraphai-mcp-server");
+        add(12,"tavily","Tavily","按客户端授权","按官方接入步骤选择远程或本地方式，避免分享含密钥的 URL。","https://docs.tavily.com/documentation/mcp");
+        add(12,"exa","Exa","按服务授权","通过官方 MCP 搜索网页与代码。需要个人额度时按服务提示配置 API Key。","https://docs.exa.ai/reference/exa-mcp");
+        add(12,"firecrawl","Firecrawl","账号或 API Key","连接官方服务以读取、提取和抓取网页。请先核对目标范围。","https://docs.firecrawl.dev/mcp-server");
+        add(12,"brave","Brave Search","API Key","配置官方搜索服务，使用 Brave Search API 的订阅密钥。","https://github.com/brave/brave-search-mcp-server");
+        add(12,"perplexity","Perplexity","API Key","按官方 MCP 配置 Perplexity 的 API Key，网页订阅登录单独管理。","https://github.com/perplexityai/modelcontextprotocol");
+        add(13,"scrapecreators","ScrapeCreators","API Key","按 MCP 集成文档配置账号的开发者密钥。仅启用需要的数据服务。","https://docs.scrapecreators.com/integrations/mcp/");
+        add(13,"redfox","红狐 RedFox","API Key","选择对应社媒平台的 MCP。官方支持本机标准输入输出或远程 HTTP 接入。","https://github.com/redfox-data/redfox-mcp");
+        add(13,"lingzao","灵造 AI","API Key","按官方说明优先用请求头配置。不要转发带密钥的地址。","https://ai-mix.chuhaibang.com/open-api/mcp");
+        add(13,"apify","Apify","OAuth 或 Token","官方远程服务可登录授权。本地方式使用限定权限的 API Token。","https://docs.apify.com/platform/integrations/mcp");
+        add(14,"yicai","第一财经｜新1线·知城","API Key","按知城指南获取 MCP 配置。使用金融证券分组的知城密钥，不复制整段配置到密钥框。","https://www.datayicai.com/reports/mcp");
+        add(14,"jin10","金十数据","MCP Token","在智能开放平台申请 MCP Token。仅当已确认凭据类型时才使用，不能默认复用其他产品的 Key。","https://mcp.jin10.com/app/doc.html");
+        add(14,"ths","同花顺 iFinD","按产品授权","进入 iFinD MCP 服务核对金融数据权限和专用凭据。其他同花顺产品的密钥不保证通用。","https://mcp.51ifind.com/");
+        add(14,"qcc","企查查","API Key","按目标客户端选择官方接入指南，确认智能体平台的 API Key 和使用权限。","https://agent.qcc.com/guide?platform=qianwen");
+        add(14,"tushare","Tushare Pro","按账号配置","在个人中心查看 MCP 配置，切勿转发含 Token 的配置地址。","https://tushare.pro/document/1?doc_id=553");
+        add(14,"alphavantage","Alpha Vantage","按服务授权","按官网配置金融数据访问权限。核对实时与历史数据的授权。","https://mcp.alphavantage.co/");
+        add(15,"resend","Resend","OAuth 登录","用账号授权远程 MCP，确认允许的邮件操作。API 调用另用 Resend 密钥。","https://resend.com/docs/mcp-server");
+        add(16,"deepgram","Deepgram · 文档查询","仅查开发文档","此 MCP 用于检索开发文档。语音转写和合成仍需使用 API 或 CLI。","https://developers.deepgram.com/developer-tools/agentic-tools");
+        add(16,"openai","OpenAI · 开发文档","文档查询","官方 Docs MCP 用于查询开发文档。生成内容需另外使用 API。","https://developers.openai.com/learn/docs-mcp");
+        add(16,"gemini","Gemini · 开发文档","文档查询","Gemini Docs MCP 提供文档检索，地址为 gemini-api-docs-mcp.dev。调用模型请使用项目密钥。","https://ai.google.dev/gemini-api/docs/api-key");
+        add(17,"openai","Codex","账号登录或 API Key","在 Codex 中按需登录 ChatGPT 或使用 API。若选 API，可在「模型与 MaaS」保存 OpenAI 项目密钥。","https://developers.openai.com/codex/auth");
+        add(17,"claude","Claude Code","账号登录或 API Key","订阅由 Claude Code 登录。使用独立 API 时保管 Anthropic Console 密钥。","https://code.claude.com/docs/en/authentication");
+        add(17,"","GitHub Copilot","账号登录","在编辑器中登录已开通 Copilot 的 GitHub 账号，不要把个人令牌当作订阅密钥。","https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension");
+        add(18,"looki","Looki","插件登录","选择账号所在地区的插件并在手机授权。开发者 API Key 另存于笔记与记忆。","https://www.looki.ai/blogs/news/looki-for-codex");
+        add(18,"ticnote","TicNote","连接器或 Skill","在客户端选 TicNote 连接器授权。直连 API 或 Skill 时按官方说明配置。","https://www.ticnote.cn/zh/skill");
+        add(18,"","美图秀秀与 Wink","客户端或 CLI","请按已安装工具的登录提示授权。美图开放平台和开拍密钥分别配置。","https://github.com/meitu/meitu-cli");
+        add(19,"","花生 AI","网页","文案转视频。未核实独立密钥或官方 MCP，请从官网登录。","https://www.huasheng.cn/home");
+        add(19,"","Nova AI","网页","山海星辰的短剧、漫剧和视频平台。独立 API 与 MCP 待确认。","https://nova.shanhaix.com/");
+        add(19,"","TrackBox","网页","影视团队的 AI 工作台。独立 API 与 MCP 待确认。","https://trackboxai.com/");
         var none=Line("未找到符合条件的条目。请重置筛选，或缩短平台名称。",14,"#715325");
         list.Children.Add(none);
         Action update=delegate{
             var groups=new HashSet<int>();int mcp=0,other=0,dual=0;
-            string term=query.Text.Trim();
+            string term=query.Text.Trim().Replace("禅镜","蝉镜");
             foreach(var pair in cards){
                 var item=pair.Value;
                 bool show=(choose.SelectedIndex==0||choose.SelectedIndex==item.Item1)
-                    &&(both.IsChecked!=true||(item.Item1<=15&&item.Item2!=""))
+                    &&(both.IsChecked!=true||(item.Item1<=mcpEnd&&item.Item2!=""))
                     &&item.Item3.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0;
                 pair.Key.Visibility=show?Visibility.Visible:Visibility.Collapsed;
                 if(!show)continue;
                 groups.Add(item.Item1);
-                if(item.Item1<=15){mcp++;if(item.Item2!="")dual++;}else other++;
+                if(item.Item1<=mcpEnd){mcp++;if(item.Item2!="")dual++;}else other++;
             }
             foreach(var h in headings)h.Value.Visibility=groups.Contains(h.Key)?Visibility.Visible:Visibility.Collapsed;
             none.Visibility=groups.Count==0?Visibility.Visible:Visibility.Collapsed;
@@ -477,7 +481,8 @@ internal partial class Desk {
         query.TextChanged+=delegate{update();};choose.SelectionChanged+=delegate{update();};
         both.Checked+=delegate{update();};both.Unchecked+=delegate{update();};
         clear.Click+=delegate{query.Clear();choose.SelectedIndex=0;both.IsChecked=false;};
-        if(initial=="#coding")choose.SelectedIndex=16;
+        if(initial=="#coding")choose.SelectedItem="编程工具登录";
+        if(initial=="#avatar")choose.SelectedItem="数字人";
         update();
         return dlg;
     }
@@ -494,7 +499,7 @@ internal partial class Desk {
             tab.Click+=delegate{Filter(id);};
             tabs.Add(tab);
         }
-        foreach(int index in new[]{All,0,1,2,13,3,12,14,15,4,6,7,8,9,10,11,5,SavedTab,DraftsTab}){
+        foreach(int index in new[]{All,0,1,2,13,3,16,12,14,15,4,6,7,8,9,10,11,5,SavedTab,DraftsTab}){
             tabPanel.Children.Add(tabs[index]);
         }
     }
@@ -694,7 +699,7 @@ internal partial class Desk {
                 if(old.SequenceEqual(bytes))return;
                 using(var sha=System.Security.Cryptography.SHA256.Create()){
                     string hash=BitConverter.ToString(sha.ComputeHash(old)).Replace("-","");
-                    if(hash!="44A9E344844FE5EA1D4148F83D985E4B66470A04DC4E0C2DDF03CEA6EDAAB2F3"&&hash!="292CE4F0F5B06095B2706E3CCAA13A0C10C0F083E85D3EF8C96DDA4D64B7C4BD"&&hash!="3D2E2BE9660D0DA9948C1025287FEC8C25E749F5B9C10306DCDFEAE062C2E4F6"&&hash!="BE8F31F4F1BDB01E1610BC99E7FD6424A770990969450BB6F050C60340E75CA7"&&hash!="AC693E8849D5929D0E4EE62CAC236EA3C31E10B2C3CE780DAAF81513FB3D2B00"&&hash!="B4673123BD97DA508565ABE839D564B19341C54ADB03204EAAFB6834DCB192D5"&&hash!="CCDC25CD60C5043FF1E3E78ED3F4BB3423E5E2A67625017A270C83D133111EC7"&&hash!="96B82FA1EAE99744F4AE54B552939C5853037C0245EDEC422DC096F5D10ACA4E"&&hash!="017EEA76EEBAF30BA2C8E6DFBA9EE7056ABB62B0C862E83069CB858DC181F903")throw new IOException();
+                    if(hash!="104B5D3498BB4FF6EA1224D4AC884DCA80ED60C1FE9A94B5E3C489BD5B343935"&&hash!="DA9AD9584B19A804AA462843CF97F7C84A72A291F6C31CBA2646344FC5DF7A78"&&hash!="44A9E344844FE5EA1D4148F83D985E4B66470A04DC4E0C2DDF03CEA6EDAAB2F3"&&hash!="292CE4F0F5B06095B2706E3CCAA13A0C10C0F083E85D3EF8C96DDA4D64B7C4BD"&&hash!="3D2E2BE9660D0DA9948C1025287FEC8C25E749F5B9C10306DCDFEAE062C2E4F6"&&hash!="BE8F31F4F1BDB01E1610BC99E7FD6424A770990969450BB6F050C60340E75CA7"&&hash!="AC693E8849D5929D0E4EE62CAC236EA3C31E10B2C3CE780DAAF81513FB3D2B00"&&hash!="B4673123BD97DA508565ABE839D564B19341C54ADB03204EAAFB6834DCB192D5"&&hash!="CCDC25CD60C5043FF1E3E78ED3F4BB3423E5E2A67625017A270C83D133111EC7"&&hash!="96B82FA1EAE99744F4AE54B552939C5853037C0245EDEC422DC096F5D10ACA4E"&&hash!="017EEA76EEBAF30BA2C8E6DFBA9EE7056ABB62B0C862E83069CB858DC181F903")throw new IOException();
                 }
             }
             var temp=Vault.Runner+Guid.NewGuid().ToString("N")+".tmp";
@@ -748,7 +753,7 @@ internal partial class Desk {
                     if(k.Split('@')[0]=="QWEATHER_API_HOST"&&!Site.ValidHost(v)){
                         ErrorAt(s,k,"请填写控制台提供的完整 API Host，仅含主机名，以 .qweatherapi.com 结尾。");return;
                     }
-                    if(!Vault.Valid(v)){
+                    if(!Vault.Valid(v,k)){
                         ErrorAt(s,k,s.Title+" 的 "+s.Label(i)+" 格式异常，整批未写入。");return;
                     }
                     if(s.Mismatch(v)){ErrorAt(s,k,"密钥前缀与 "+s.Title+" 不匹配，请核对普通与订阅入口。");return;}
@@ -779,12 +784,12 @@ internal partial class Desk {
     void Remove(Site s){DeleteWithConfirmation(new[]{s});}
     internal Desk(){
         using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Frame.xaml"))w=(Window)XamlReader.Load(stream);
-        w.Title="本机 API 密钥助手 2.6.2  ·  "+Environment.MachineName+"  |  保存与调用";
+        w.Title="本机 API 密钥助手 2.6.3  ·  "+Environment.MachineName+"  |  保存与调用";
         w.Width=Math.Min(w.Width,SystemParameters.WorkArea.Width-18);w.Height=Math.Min(w.Height,SystemParameters.WorkArea.Height-16);
         Find<TextBlock>("Device").Text="本机  ·  "+Environment.MachineName+"  /  "+Environment.UserName+"  ·  Windows 账户加密";
         catalog.Add(blank);SetUp();int i=0;foreach(var s in catalog)Row(s,++i);
         Find<Button>("Local").Click+=delegate{PickLocal();};
-        Find<Button>("Guide").Click+=delegate{OpenGuide(active==2?"#coding":"");};
+        Find<Button>("Guide").Click+=delegate{OpenGuide(active==2?"#coding":active==16?"#avatar":"");};
         Find<Button>("Author").Click+=delegate{ShowAuthor();};
         Find<Button>("Backup").Click+=delegate{BackupDialog();};
         Find<Button>("Save").Click+=delegate{Save();};
@@ -802,7 +807,7 @@ internal partial class Desk {
         bool first;
         using(var gate=new Mutex(true,@"Local\CloudKeyDesk.v1."+System.Security.Principal.WindowsIdentity.GetCurrent().User.Value,out first)){
             try{
-                if(!first){MessageBox.Show("已有密钥助手正在运行。请先保留并保存原窗口中需要的输入，关闭原窗口后再打开 2.6.2。");return 1;}
+                if(!first){MessageBox.Show("已有密钥助手正在运行。请先保留并保存原窗口中需要的输入，关闭原窗口后再打开 2.6.3。");return 1;}
                 var app=new Application();
                 bool upgraded=false;
                 try{upgraded=Vault.AdoptLegacy();}

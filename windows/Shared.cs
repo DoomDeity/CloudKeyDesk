@@ -6,7 +6,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Reflection;
-[assembly:AssemblyVersion("2.6.2.0")]
+[assembly:AssemblyVersion("2.6.3.0")]
 [assembly:AssemblyProduct("本机 API 密钥助手")]
 internal class Site {
     public string Id, Title, Hint, Url, Endpoint, Tags, Docs, Anth;
@@ -85,7 +85,7 @@ internal class Site {
     }
     public bool OpenAI {get{return ((Group<=2 && Id!="replicate" && Id!="fal" && Id!="hf") || Id=="iam-key") && Endpoint.StartsWith("https://");}}
     public string BaseVar {get{return Id.ToUpperInvariant().Replace('-','_')+"_BASE_URL";}}
-    public static readonly string[] Groups={"模型与 MaaS","模型平台","Coding Plan","视频","云平台凭据","自定义","笔记与知识库","搜索与网页","社媒数据","金融与企业","WorkBuddy","邮件与天气","语音","图片","剪辑","设计"};
+    public static readonly string[] Groups={"模型与 MaaS","模型平台","Coding Plan","视频","云平台凭据","自定义","笔记与知识库","搜索与网页","社媒数据","金融与企业","WorkBuddy","邮件与天气","语音","图片","剪辑","设计","数字人"};
     Site(int group,string id,string title,string hint,string url,string endpoint,string vars,string tags,string docs,string anth="",string source="",string sourceTitle=""){
         Source=source;SourceTitle=sourceTitle;
         Group=group;Id=id;Title=title;Hint=hint;Url=url;Endpoint=endpoint;Vars=vars.Split(' ');Tags=tags;Docs=docs;Anth=anth;
@@ -132,14 +132,14 @@ internal class Site {
         new Site(3,"workrally","腾讯 WorkRally","在「龙虾配置」申请 WorkRally API Key，供官方 CLI 读取。","https://workrally.qq.com/open-api","WorkRally CLI · 使用官方默认地址","WORKRALLY_API_KEY","生图 视频 音效 音乐","https://github.com/Tencent/workrally/blob/main/SKILL.md"),
         new Site(3,"oiioii","OiiOii","仅填 OiiOii CLI 的 API Key。使用浏览器授权的用户可跳过。","https://www.oiioii.ai/zh/","https://api.oiioii.ai","OIIOII_API_KEY","生图 视频","https://www.npmjs.com/package/@oiioii/cli"),
         new Site(3,"seko","Seko · 商汤","仅限已有 Seko 专用 API Key 的账号。未获开通时留空，不填日日新密钥。","https://seko.sensetime.com/explore","按已获授权的 Seko 创作工具配置","SEKO_API_KEY","视频","https://seko.sensetime.com/learn"),
-        new Site(3,"hifly","飞影数字人","从个人中心的「API 明细」获取 Token，仅填原值，不加 Bearer。","https://hifly.cc/intro/api.html","https://api.hifly.cc","HIFLY_API_TOKEN","视频 合成","https://api.hifly.cc/hifly.html"),
+        new Site(16,"heygen","HeyGen","填写 HeyGen 开发者平台的 API Key。使用远程 MCP 时可直接登录授权。","https://platform.heygen.com/api-keys","https://api.heygen.com/v3","HEYGEN_API_KEY","数字人 视频 合成","https://developers.heygen.com/docs/quick-start"),
         new Site(13,"meituhub","美图 MeituHub","美图开放平台新版密钥。请填写同一应用的两项，调用时由 CLI 或程序签名。","https://www.meituhub.com/zh-cn","https://openapi.meitu.com","MEITU_OPENAPI_ACCESS_KEY MEITU_OPENAPI_SECRET_KEY","生图 视频 音效","https://www.meituhub.com/zh-cn/docs?id=48"),
         new Site(13,"meitu","美图 AI · 云修等旧接口","仅限接口文档要求 api_key 和 api_secret 的已开通应用。新版 AK/SK 请填 MeituHub。","https://ai.meitu.com/","https://openapi.mtlab.meitu.com","MEITU_API_KEY MEITU_API_SECRET","修图","https://ai.meitu.com/doc/"),
         new Site(15,"designkit","美图设计室 · DesignKit","在设计室的 OpenClaw 页面申请 AK。此工具只需一项，填完整原值。","https://www.designkit.cn/openclaw","DesignKit Skills · 官方默认服务","DESIGNKIT_OPENCLAW_AK","生图 修图","https://github.com/meitu/designkit-skills"),
         new Site(14,"kaipai","开拍 · 视频精修","使用开拍开发者平台给同一应用签发的 AK 和 SK，供开拍工具读取。","https://www.kaipai.com/developers","开拍商业 API · 按官方工具配置","MT_AK MT_SK","视频剪辑 修图","https://github.com/meitu/kaipai-skill"),
         new Site(3,"higgsfield","Higgsfield","取同一份 API 凭据的 ID 和 Secret。若格式为 ID:Secret，按冒号分开填写。","https://console.higgsfield.ai/","https://api.higgsfield.ai","HF_API_KEY_ID HF_API_KEY_SECRET","生图 视频","https://docs.higgsfield.ai/docs/authentication"),
         new Site(3,"runway","Runway","在开发者平台选择项目，进入 API Keys 创建项目密钥。","https://dev.runwayml.com/","https://api.dev.runwayml.com/v1","RUNWAYML_API_SECRET","生图 视频","https://docs.dev.runwayml.com/guides/setup/"),
-        new Site(3,"heygen","HeyGen","使用 HeyGen Platform 的 API Key，按视频任务授予所需权限。","https://platform.heygen.com/api-keys","https://api.heygen.com/v3","HEYGEN_API_KEY","视频 合成","https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained"),
+        new Site(16,"hifly","飞影数字人","从个人中心的「API 明细」获取 Token，仅填原值，不加 Bearer。","https://hifly.cc/intro/api.html","https://api.hifly.cc","HIFLY_API_TOKEN","数字人 视频 合成","https://api.hifly.cc/hifly.html"),
         new Site(3,"ltx","LTX · 视频生成 API","在 LTX Console 创建 API Key。LTX Studio 订阅与 API 单独计费。","https://console.ltx.io/","https://api.ltx.io/v2","LTX_API_KEY","视频","https://docs.ltx.io/authentication/"),
         new Site(4,"iam-key","火山引擎 IAM · API Key","在控制台「API Key」下创建时只填这一格。下方两格留空。","https://console.volcengine.com/iam/keymanage","https://ark.cn-beijing.volces.com/api/v3","VOLCENGINE_API_KEY","单独使用   ·   按授权调用方舟等服务","https://docs.volcengine.com/docs/iam/api-access-key-management?lang=zh"),
         new Site(4,"iam","火山引擎 IAM · Access Key","仅在控制台选择「Access Key」时填写同一对 AK 和 SK。SK 不能单用。","https://console.volcengine.com/iam/keymanage","按云产品和地域选择 SDK 服务地址","VOLCENGINE_ACCESS_KEY VOLCENGINE_SECRET_KEY","签名密钥对   ·   两项必填或全部留空","https://docs.volcengine.com/docs/iam/api-access-key-management?lang=zh"),
@@ -218,12 +218,15 @@ internal class Site {
         new Site(9,"alphavantage","Alpha Vantage","使用 Alpha Vantage 开发者密钥。不同数据源可能需要单独权限。","https://www.alphavantage.co/support/#api-key","原始变量 · 由调用程序配置接口","ALPHAVANTAGE_API_KEY","证券 行情","https://www.alphavantage.co/documentation/"),
         new Site(11,"sendgrid","Twilio SendGrid","仅授予必需的邮件接口权限。保存不会发送测试邮件。","https://app.sendgrid.com/settings/api_keys","原始变量 · 由调用程序配置接口","SENDGRID_API_KEY","邮件 发送","https://www.twilio.com/docs/sendgrid/ui/account-and-settings/api-keys"),
         new Site(11,"openweather","OpenWeather","使用 OpenWeather 的 API Key。与和风天气的专属地址分开。","https://home.openweathermap.org/api_keys","原始变量 · 由调用程序配置接口","OPENWEATHER_API_KEY","天气数据","https://openweathermap.org/appid"),
+        new Site(16,"shanjian","闪剪 AI","在闪剪 AI 开放平台的「API 密钥」中创建。只填写密钥原值，不含 Bearer 前缀。","https://dev.shanjian.tv/","原始变量 · 闪剪 AI 开放平台","SHANJIAN_API_KEY","数字人 口播 剪辑","https://openapi-doc.shanjian.tv/7289369m0"),
+        new Site(16,"chanjing","蝉镜 AI","填写同一应用的开放接口 ID 和密钥（secret_key）。不要填写临时 AccessToken。","https://www.chanjing.cc/platform/api_keys","https://open-api.chanjing.cc","CHANJING_APP_ID CHANJING_APP_SECRET","数字人 口播 合成","https://doc.chanjing.cc/api/get-access-token.html"),
         new Site(5,"token","自定义 API Key / Token","填写名称和密钥，保存后下方会出现新的空白行。若程序指定了变量名，例如 VIDEO_API_KEY，请在右侧填写。","","由调用程序指定可信地址","CLOUDKEY_TOKEN","长期凭据","")
     };
     public string Label(int i) {
         switch(Id){
             case "aliyun":return i==0?"AccessKey ID":"AccessKey Secret";
             case "tencentcloud":return i==0?"SecretId":"SecretKey";
+            case "chanjing":return i==0?"App ID":"Secret Key";
             case "feishu":return i==0?"App ID":"App Secret";
             case "figma":return "个人访问令牌（PAT）";
             case "tushare":case "apify":case "notion":return "API Token";
@@ -279,19 +282,21 @@ internal static class Vault {
     internal static string Runner {get{return Path.Combine(ParentRoot,"bin","ckrun.exe");}}
     static readonly byte[] Entropy=Encoding.UTF8.GetBytes("CloudKeyDesk.v1");
     internal static readonly string[] Names=Site.List.SelectMany(s=>s.Vars).Distinct().ToArray();
-    internal static bool Valid(string v) {
+    internal static bool Valid(string v,string field="") {
+        if(field.Split('@')[0]=="CHANJING_APP_ID"&&v.Length<8)
+            return System.Text.RegularExpressions.Regex.IsMatch(v,@"\A[A-Za-z0-9_-]+\z");
         return v.Length>=8 && v.Length<=4096 && v.All(c=>c>32 && c<127 && "*\"'<>,;".IndexOf(c)<0)
           && !v.Contains("://") && !v.Contains("...") && !v.StartsWith("Bearer",StringComparison.OrdinalIgnoreCase)
           && !Names.Any(n=>v.StartsWith(n+"=",StringComparison.OrdinalIgnoreCase));
     }
     // A client may have several active keys. Only its identifier may repeat.
-    internal static bool Identifier(string key){return key.Split('@')[0]=="IMA_OPENAPI_CLIENTID";}
+    internal static bool Identifier(string key){var name=key.Split('@')[0];return name=="IMA_OPENAPI_CLIENTID"||name=="CHANJING_APP_ID";}
     internal static string[] DuplicateFields(Dictionary<string,string> a){
-        return a.Where(p=>!p.Key.StartsWith("#",StringComparison.Ordinal)).Where(p=>p.Key.Split('@')[0]!="QWEATHER_API_HOST").GroupBy(p=>p.Value).Where(g=>g.Count()>1&&!g.All(p=>Identifier(p.Key))&&!(g.Count()==2&&g.All(p=>p.Key=="ZHIPUAI_API_KEY"||p.Key=="GLM_CODING_API_KEY"))).SelectMany(g=>g.Select(p=>p.Key)).ToArray();
+        return a.Where(p=>!p.Key.StartsWith("#",StringComparison.Ordinal)).Where(p=>p.Key.Split('@')[0]!="QWEATHER_API_HOST").GroupBy(p=>p.Value).Where(g=>g.Count()>1&&!(g.All(p=>Identifier(p.Key))&&g.Select(p=>p.Key.Split('@')[0]).Distinct().Count()==1)&&!(g.Count()==2&&g.All(p=>p.Key=="ZHIPUAI_API_KEY"||p.Key=="GLM_CODING_API_KEY"))).SelectMany(g=>g.Select(p=>p.Key)).ToArray();
     }
     internal static bool Duplicates(Dictionary<string,string> a){return DuplicateFields(a).Length!=0;}
     internal static void Check(Dictionary<string,string> a) {
-        if(a.Count>1024||a.Any(p=>!p.Key.StartsWith("#",StringComparison.Ordinal)&&!Valid(p.Value))||Duplicates(a))throw new InvalidDataException();
+        if(a.Count>1024||a.Any(p=>!p.Key.StartsWith("#",StringComparison.Ordinal)&&!Valid(p.Value,p.Key))||Duplicates(a))throw new InvalidDataException();
         if(a.Any(p=>p.Key.Split('@')[0]=="QWEATHER_API_HOST"&&!Site.ValidHost(p.Value)))throw new InvalidDataException();
         var rows=Site.Stored(a.Keys);
         int meta=0;

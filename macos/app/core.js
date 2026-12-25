@@ -7,7 +7,7 @@ class Friendly extends Error {}
 function check(ok,message='文件或配置格式不正确。'){if(!ok)throw new Friendly(message)}
 const tokenVar=s=>/^[A-Z][A-Z0-9_]{0,39}_TOKEN$/.test(s)&&!['HF_TOKEN','REPLICATE_API_TOKEN','MODELSCOPE_API_TOKEN','CLOUDKEY_TOKEN'].includes(s)
 const variable=s=>!s||s==='CLOUDKEY_TOKEN'||tokenVar(s)||(/^[A-Z][A-Z0-9_]{0,37}_API_KEY$/.test(s)&&!legacy.includes(s)&&!['OPENAI_API_KEY','ANTHROPIC_API_KEY'].includes(s))
-const valid=s=>typeof s==='string'&&/^[!-~]{8,4096}$/.test(s)&&!/[*"'<>,;]/.test(s)&&!s.includes('://')&&!s.includes('...')&&!/^Bearer/i.test(s)&&!(s.includes('=')&&names.has(s.split('=')[0].toUpperCase()))
+const valid=(s,k="")=>k.split("@")[0]==="CHANJING_APP_ID"&&typeof s==="string"&&s.length<8?/^[A-Za-z0-9_-]+$/.test(s):typeof s==='string'&&/^[!-~]{8,4096}$/.test(s)&&!/[*"'<>,;]/.test(s)&&!s.includes('://')&&!s.includes('...')&&!/^Bearer/i.test(s)&&!(s.includes('=')&&names.has(s.split('=')[0].toUpperCase()))
 function group(id,profile=''){
  const site=byId.get(id)
  check(site&&!site.alias&&typeof profile==='string','无法识别该平台。')
@@ -38,14 +38,14 @@ function validate(data){
   if(r.id==='token'&&data.has(r.meta))n++
   for(const k of r.keys){
    n++; const v=data.get(k),key=k.split('@')[0]
-   check(valid(v),r.title+' 的凭据缺失或格式异常，请核对完整字段。')
+   check(valid(v,k),r.title+' 的凭据缺失或格式异常，请核对完整字段。')
    if(key==='QWEATHER_API_HOST'){
     check(v.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+qweatherapi\.com$/i.test(v),'和风天气请填写以 .qweatherapi.com 结尾的主机名。');continue
    }
    if(seen.has(v)){
     const old=seen.get(v)
-    check((key==='IMA_OPENAPI_CLIENTID'&&old.split('@')[0]===key)||[old,k].sort().join(',')==='GLM_CODING_API_KEY,ZHIPUAI_API_KEY','有重复密钥，请检查新输入或同平台其他组。')
-    if(key!=='IMA_OPENAPI_CLIENTID')seen.set(v,'used')
+    check((['IMA_OPENAPI_CLIENTID','CHANJING_APP_ID'].includes(key)&&old.split('@')[0]===key)||[old,k].sort().join(',')==='GLM_CODING_API_KEY,ZHIPUAI_API_KEY','有重复密钥，请检查新输入或同平台其他组。')
+    if(!['IMA_OPENAPI_CLIENTID','CHANJING_APP_ID'].includes(key))seen.set(v,'used')
    }else seen.set(v,k)
   }
  }

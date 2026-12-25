@@ -44,7 +44,7 @@ function store(dir,safe){
 }
 function scan(home,env,data){
  const found=[],seen=new Map(),busy=new Set(rows(data).flatMap(x=>x.vars)),taken=new Set(data.keys())
- const known=new Set([...data].filter(([k])=>!k.startsWith('#')&&!/^(IMA_OPENAPI_CLIENTID|QWEATHER_API_HOST)(@|$)/.test(k)).map(x=>x[1]))
+ const known=new Set([...data].filter(([k])=>!k.startsWith('#')&&!/^(IMA_OPENAPI_CLIENTID|CHANJING_APP_ID|QWEATHER_API_HOST)(@|$)/.test(k)).map(x=>x[1]))
  let failed=0
  function add(id,source,values,extra=''){
   const s=byId.get(id)
@@ -54,8 +54,8 @@ function scan(home,env,data){
   const item={id,profile:'',title:extra||s.title,source,values,reason:'',variable:extra}
   seen.set(signature,item);found.push(item)
   if(!values.every(x=>typeof x==='string'&&x.trim())){item.reason='缺少配套字段';return}
-  if(values.some(x=>!valid(x)||mismatch(id,x)||/^[$%]/.test(x))){item.reason='格式或套餐需核对';return}
-  const secret=values.filter((x,i)=>!['IMA_OPENAPI_CLIENTID','QWEATHER_API_HOST'].includes(s.names[i]))
+  if(values.some((x,i)=>!valid(x,s.names[i])||mismatch(id,x)||/^[$%]/.test(x))){item.reason='格式或套餐需核对';return}
+  const secret=values.filter((x,i)=>!['IMA_OPENAPI_CLIENTID','CHANJING_APP_ID','QWEATHER_API_HOST'].includes(s.names[i]))
   if(secret.some(x=>known.has(x))){item.reason='已有相同值';return}
   let i=1
   if(extra||s.names.some(x=>busy.has(x))){

@@ -137,7 +137,7 @@ internal partial class Desk {
         int n=Site.Stored(saved).Length;
         var pane=new StackPanel{Margin=new Thickness(22,12,22,18)};
         var dlg=new Window{
-            Title="本机 API 密钥助手 2.6.2 · 备份与恢复",Background=Color("#F4F7FB"),Foreground=Color("#17324C"),
+            Title="本机 API 密钥助手 2.6.3 · 备份与恢复",Background=Color("#F4F7FB"),Foreground=Color("#17324C"),
             FontFamily=w.FontFamily,FontSize=14,Width=575,SizeToContent=SizeToContent.Height,
             MaxHeight=SystemParameters.WorkArea.Height-30,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner,
             Content=new ScrollViewer{Content=pane,Background=Color("#F4F7FB"),VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled},

@@ -1,6 +1,6 @@
-﻿# 本机 API 密钥助手 2.6.2 · 完整分类表
+﻿# 本机 API 密钥助手 2.6.3 · 完整分类表
 
-16 个分类包含 115 个独立预设、12 个共用密钥入口和 1 个自定义入口。另有 72 个 MCP 条目，其中 67 个提供 API 配置入口。插件和网站另列。
+17 个分类包含 117 个独立预设、12 个共用密钥入口和 1 个自定义入口。另有 74 个 MCP 条目，其中 69 个提供 API 配置入口。插件和网站另列。
 
 主界面只有一排可换行的分类按钮。按用途找平台，在卡片内查看实际需要的凭据。第 13 项魔搭只出现在「模型平台」，用 [魔搭访问令牌](https://modelscope.cn/my/myaccesstoken) 作为推理 API 的凭据。
 
@@ -12,7 +12,8 @@
 | 模型平台 | 8 | 硅基流动 SiliconFlow、魔搭 ModelScope、Hugging Face、Replicate、fal.ai、OpenRouter、GroqCloud、Vercel AI Gateway |
 | Coding Plan | 15 | 阿里百炼 Coding Plan、阿里百炼 Token Plan · 个人、阿里百炼 Token Plan · 团队、字节方舟 Coding · 个人、字节方舟 Agent Plan、腾讯 Token Plan、腾讯 Coding Plan、Kimi Code、GLM Coding · 个人、GLM Coding · 团队、MiniMax M Plan、MiMo Token Plan · 个人、MiMo Token Plan · 团队、阶跃星辰 Step Plan、千帆 Token Plan · 个人 |
 | 图片 | 7 | 美图 MeituHub、美图 AI · 云修等旧接口、Black Forest Labs · FLUX、Stability AI、Ideogram、OpenAI · GPT Image、Gemini 图片 · Nano Banana |
-| 视频 | 20 | Wan · 通义万相、Seedance · 豆包视频生成、小云雀 · 火山视觉、Vidu · 生数科技、可灵 Kling · 国内直连、LibTV、Flova、Updream、腾讯 WorkRally、OiiOii、Seko · 商汤、飞影数字人、Higgsfield、Runway、HeyGen、LTX · 视频生成 API、Luma · Dream Machine、即梦 AI · 火山视觉、海螺 AI · MiniMax、Google · Veo |
+| 视频 | 18 | Wan · 通义万相、Seedance · 豆包视频生成、小云雀 · 火山视觉、Vidu · 生数科技、可灵 Kling · 国内直连、LibTV、Flova、Updream、腾讯 WorkRally、OiiOii、Seko · 商汤、Higgsfield、Runway、LTX · 视频生成 API、Luma · Dream Machine、即梦 AI · 火山视觉、海螺 AI · MiniMax、Google · Veo |
+| 数字人 | 4 | HeyGen、飞影数字人、闪剪 AI、蝉镜 AI |
 | 语音 | 10 | 豆包语音、讯飞语音 · 签名方式、ElevenLabs、pyannoteAI、Fish Audio、Cartesia、Deepgram、OpenAI · 音频、Gemini · 语音合成、AssemblyAI |
 | 剪辑 | 5 | 开拍 · 视频精修、BibiGPT、Shotstack、Creatomate、火山引擎 · 视频点播云剪辑 |
 | 设计 | 3 | 美图设计室 · DesignKit、Figma、remove.bg |
@@ -127,15 +128,22 @@
 | [腾讯 WorkRally](https://github.com/Tencent/workrally/blob/main/SKILL.md) | `workrally` | `WORKRALLY_API_KEY` | [MCP · CLI 连接 MCP](https://github.com/Tencent/workrally/) | 在「龙虾配置」申请 WorkRally API Key，供官方 CLI 读取。 |
 | [OiiOii](https://www.npmjs.com/package/@oiioii/cli) | `oiioii` | `OIIOII_API_KEY` | — | 仅填 OiiOii CLI 的 API Key。使用浏览器授权的用户可跳过。 |
 | [Seko · 商汤](https://seko.sensetime.com/learn) | `seko` | `SEKO_API_KEY` | — | 仅限已有 Seko 专用 API Key 的账号。未获开通时留空，不填日日新密钥。 |
-| [飞影数字人](https://api.hifly.cc/hifly.html) | `hifly` | `HIFLY_API_TOKEN` | [MCP · OAuth 或 Token](https://hifly.cc/study/vocation/all/codex-hifly-mcp.html) | 从个人中心的「API 明细」获取 Token，仅填原值，不加 Bearer。 |
 | [Higgsfield](https://docs.higgsfield.ai/docs/authentication) | `higgsfield` | `HF_API_KEY_ID`、`HF_API_KEY_SECRET` | [MCP · OAuth 登录](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp) | 取同一份 API 凭据的 ID 和 Secret。若格式为 ID:Secret，按冒号分开填写。 |
 | [Runway](https://docs.dev.runwayml.com/guides/setup/) | `runway` | `RUNWAYML_API_SECRET` | [MCP · 账号授权](https://docs.dev.runwayml.com/guides/mcp/) | 在开发者平台选择项目，进入 API Keys 创建项目密钥。 |
-| [HeyGen](https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained) | `heygen` | `HEYGEN_API_KEY` | [MCP · OAuth 登录](https://developers.heygen.com/docs/mcp) | 使用 HeyGen Platform 的 API Key，按视频任务授予所需权限。 |
 | [LTX · 视频生成 API](https://docs.ltx.io/authentication/) | `ltx` | `LTX_API_KEY` | [MCP · 浏览器授权](https://github.com/Lightricks/ltx-cursor-plugin) | 在 LTX Console 创建 API Key。LTX Studio 订阅与 API 单独计费。 |
 | [Luma · Dream Machine](https://docs.lumalabs.ai/docs/python-video-generation) | `luma` | `LUMAAI_API_KEY` | [MCP · OAuth 或 API Key](https://lumalabs.ai/mcp) | 使用开发者平台的密钥，网页订阅与 API 权限分开核对。 |
 | [即梦 AI · 火山视觉](https://docs.volcengine.com/docs/JimengAI/QuickStart?lang=zh) | `jimeng` | `VOLCENGINE_ACCESS_KEY`、`VOLCENGINE_SECRET_KEY` | — | 调用火山视觉签名接口时，复用云平台凭据的 AK 和 SK。具体服务需单独开通。 |
 | [海螺 AI · MiniMax](https://platform.minimaxi.com/) | `hailuo` | `MINIMAX_API_KEY` | — | 按量接口复用 MiniMax 开放平台密钥。网页订阅及编程套餐须另行核对。 |
 | [Google · Veo](https://ai.google.dev/gemini-api/docs/video) | `veo` | `GEMINI_API_KEY` | — | 通过 Gemini API 使用 Veo 时共用 AI Studio 密钥，按项目核对模型权限。 |
+
+### 数字人
+
+| 平台或说明 | 调用代号 | 变量名 | 其他连接 | 配置提示 |
+|---|---|---|---|---|
+| [HeyGen](https://developers.heygen.com/docs/quick-start) | `heygen` | `HEYGEN_API_KEY` | [MCP · OAuth 登录](https://developers.heygen.com/docs/mcp) | 填写 HeyGen 开发者平台的 API Key。使用远程 MCP 时可直接登录授权。 |
+| [飞影数字人](https://api.hifly.cc/hifly.html) | `hifly` | `HIFLY_API_TOKEN` | [MCP · OAuth 或 Token](https://hifly.cc/study/vocation/all/codex-hifly-mcp.html) | 从个人中心的「API 明细」获取 Token，仅填原值，不加 Bearer。 |
+| [闪剪 AI](https://openapi-doc.shanjian.tv/7289369m0) | `shanjian` | `SHANJIAN_API_KEY` | [MCP · WorkBuddy 连接器](https://news.mydrivers.com/1/1172/1172704.htm) | 在闪剪 AI 开放平台的「API 密钥」中创建。只填写密钥原值，不含 Bearer 前缀。 |
+| [蝉镜 AI](https://doc.chanjing.cc/api/get-access-token.html) | `chanjing` | `CHANJING_APP_ID`、`CHANJING_APP_SECRET` | [MCP · App ID 和 Secret](https://doc.chanjing.cc/mcp/mcp-server.html) | 填写同一应用的开放接口 ID 和密钥（secret_key）。不要填写临时 AccessToken。 |
 
 ### 语音
 
@@ -302,15 +310,22 @@
 | [TapNow](https://www.tapnow.ai/zh/mcp) | 浏览器登录 | — | 添加 TapNow MCP 后登录并授权画布访问，无需另填 API Key。 |
 | [Flova](https://www.flova.ai/en/docs/features/integrations/creative-space/) | 浏览器授权 | `flova` | 按 Flova 的 MCP 或 CLI 流程授权创意空间。Agent Key 另有独立入口。 |
 | [Higgsfield](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp) | OAuth 登录 | `higgsfield` | 用账号授权 MCP。开发者 API 的 ID 与 Secret 只供直连。 |
-| [HeyGen](https://developers.heygen.com/docs/mcp) | OAuth 登录 | `heygen` | 添加远程连接器并登录 HeyGen，MCP 无需另填平台 Key。 |
 | [Runway](https://docs.dev.runwayml.com/guides/mcp/) | 账号授权 | `runway` | 生成媒体选择 mcp.runwayml.com。Runway Dev MCP 用于查询任务、路由和文档，二者分开。 |
 | [LibTV](https://github.com/liblib-ai/marketplace) | OAuth 登录 | `libtv` | 按官方插件说明添加远程 MCP，通过浏览器授权。直接使用 Skill 时可选 Access Key。 |
 | [可灵 Kling](https://kling.ai/app/mcp/guide) | 账号授权 | `kling` | 按账号所在地区选择可用的可灵 MCP。国内开发者接口另用同一应用的 AK / SK。 |
 | [Vidu](https://platform.vidu.com/docs/api-reference/other-documentation/mcp/mcp-guide) | API Key | `vidu` | 按 Vidu 教程配置本地 MCP 服务，核对密钥所属站点、接口权限和额度。 |
-| [飞影数字人](https://hifly.cc/study/vocation/all/codex-hifly-mcp.html) | OAuth 或 Token | `hifly` | 在助手里连接飞影，选账号授权或按官方要求使用接口令牌。 |
 | [腾讯 WorkRally](https://github.com/Tencent/workrally/) | CLI 连接 MCP | `workrally` | 官方 CLI 可调用 WorkRally MCP 工具。按 CLI 说明配置密钥，未确认可直接粘贴的通用远程地址。 |
 | [LTX](https://github.com/Lightricks/ltx-cursor-plugin) | 浏览器授权 | `ltx` | 通过官方托管 MCP 登录并选择计费组织。继续使用开发者接口时单独配置 LTX Key。 |
 | [Luma](https://lumalabs.ai/mcp) | OAuth 或 API Key | `luma` | 按客户端能力选择登录授权或密钥方式，确认工作区及生成费用。 |
+
+### 数字人
+
+| 名称 | 方式 | API 代号 | 使用范围 |
+|---|---|---|---|
+| [HeyGen](https://developers.heygen.com/docs/mcp) | OAuth 登录 | `heygen` | 添加远程连接器并登录 HeyGen，MCP 无需另填平台 Key。 |
+| [飞影数字人](https://hifly.cc/study/vocation/all/codex-hifly-mcp.html) | OAuth 或 Token | `hifly` | 在助手里连接飞影，选账号授权或按官方要求使用接口令牌。 |
+| [闪剪 AI](https://news.mydrivers.com/1/1172/1172704.htm) | WorkBuddy 连接器 | `shanjian` | 在 WorkBuddy 连接器中搜索「闪剪」，按提示登录闪剪授权。若账号未显示该入口，可在助手中单独配置开放平台 API Key。 |
+| [蝉镜 AI](https://doc.chanjing.cc/mcp/mcp-server.html) | App ID 和 Secret | `chanjing` | 远程 MCP 按官方说明配置 X-Chanjing-App-Id 和 X-Chanjing-App-Secret。使用本地 Stdio 时将两项分别映射为 APP_ID 和 APP_SECRET，勿分享带密钥的 URL。 |
 
 ### 语音
 
