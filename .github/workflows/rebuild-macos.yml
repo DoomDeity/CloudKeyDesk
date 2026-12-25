@@ -1,4 +1,4 @@
-name: Reproduce macOS 2.6.2 archives
+name: Reproduce macOS 2.6.3 archives
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +21,7 @@ jobs:
           GIT_CONFIG_KEY_0: core.autocrlf
           GIT_CONFIG_VALUE_0: 'false'
         with:
-          ref: b30fdf8b77257dac7631d56f8aafc1ed005985d8
+          ref: c16b01878d71f59f5c9638e020add49e0e97f01b
           persist-credentials: false
       - name: Rebuild from the release commit
         shell: pwsh
@@ -40,15 +40,14 @@ jobs:
           py -3.11 macos/build/verify.py dist checked
           if ($LASTEXITCODE) { throw 'Verification failed' }
           $expected = @{
-            'Apple-Silicon' = 'b0307f6f1f9c0fcb50aa491cdf02fa9860a594d835e66c6001874794f167e5ce'
-            'Intel' = 'dd17d70e02d103c9e5e314bfe033472ea78179222ecfc0659b7f14370f74d2ab'
+            'Apple-Silicon' = '5a137c2f4acd57d3fbc82c37a40495e78d73e2bf1cf40be8b7cbda25fbd1f8c9'
+            'Intel' = 'a77ca32547fbca6696edb5ec9928c57756d7ee8d860af8a0086857afb43d4875'
           }
           foreach ($chip in $expected.Keys) {
-            $path = "dist/CloudKeyDesk-2.6.2-macOS-$chip.zip"
+            $path = "dist/CloudKeyDesk-2.6.3-macOS-$chip.zip"
             $actual = (Get-FileHash -LiteralPath $path).Hash
             Write-Output "$chip SHA256 $actual"
             if ($actual -ne $expected[$chip]) { throw 'Release hash mismatch' }
-            Copy-Item -LiteralPath $path -Destination "dist/staged-$chip.zip"
           }
       - name: Stage verified candidates without replacing assets
         if: inputs.stage && github.repository == 'DoomDeity/CloudKeyDesk' && github.actor == github.repository_owner && github.ref == 'refs/heads/main'
@@ -56,6 +55,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          $draft = gh release view v2.6.2-macOS-beta --json isDraft --jq .isDraft
+          $draft = gh release view v2.6.3-macOS-beta --json isDraft --jq .isDraft
           if ($draft -ne 'true') { throw 'No matching draft' }
-          gh release upload v2.6.2-macOS-beta dist/staged-Apple-Silicon.zip dist/staged-Intel.zip
+          gh release upload v2.6.3-macOS-beta dist/CloudKeyDesk-2.6.3-macOS-Apple-Silicon.zip dist/CloudKeyDesk-2.6.3-macOS-Intel.zip
